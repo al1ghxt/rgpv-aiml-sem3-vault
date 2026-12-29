@@ -1,0 +1,2284 @@
+<!doctype html>
+<html lang="en" data-t="espresso">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RGPV AIML Sem III — Editorial Analog Study Vault Pro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#14110f;--s:#211d19;--s2:#2a241f;--ink:#edeae5;--mu:#a1988c;--ac:#e5925e;
+  --ac2:#67b8e8;--ok:#5fc992;--bad:#f07178;--ln:#ffffff17;--ln2:#ffffff2b;
+  --pa:#eee6d6;--pi:#26201a;--pac:#a5482a;
+  --sp:linear(0,.008,.032 3%,.12 6.5%,.56 19%,.76 26%,.89 33%,.97 41%,1.015 51%,1.012 64%,1.001 80%,1);
+  --exo:cubic-bezier(.22,1,.36,1);
+}
+[data-t=linear]{
+  --bg:#08090b;--s:#14161b;--s2:#1c1f27;--ink:#f4f6fa;--mu:#9298a8;--ac:#6e8bff;
+  --ac2:#38bdf8;--ok:#34d399;--bad:#fb7185;--ln:#ffffff14;--ln2:#ffffff29;
+  --pa:#13151b;--pi:#f3f4f8;--pac:#849cff;
+}
+[data-t=paper]{
+  --bg:#ddd3c0;--s:#f3efe7;--s2:#e8dfd0;--ink:#231f1b;--mu:#625b52;--ac:#a5482a;
+  --ac2:#0e7490;--ok:#15803d;--bad:#be123c;--ln:#0000001c;--ln2:#00000033;
+  --pa:#fffcf5;--pi:#231f1b;--pac:#a5482a;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{
+  margin:0;min-height:100vh;
+  background:radial-gradient(120% 90% at 50% 0,transparent 40%,#0006),var(--bg);
+  color:var(--ink);font:15px/1.65 Inter,system-ui,sans-serif;
+  font-feature-settings:"cv01","ss03","kern","liga";
+  -webkit-font-smoothing:antialiased;
+  transition:background-color .28s ease,color .28s ease;
+}
+[data-t=paper] body{background:var(--bg)}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(46% 54% at 58% 6%,color-mix(in srgb,var(--ac) 14%,transparent),transparent 70%),
+    radial-gradient(38% 42% at 15% 86%,color-mix(in srgb,var(--ac2) 9%,transparent),transparent 68%);
+}
+body:after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:99;opacity:.055;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.88'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+h1,h2,h3{font:italic 400 2rem/1.08 "Instrument Serif",Georgia,serif;margin:.18em 0}
+.n,code,kbd{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums}
+button,input,textarea,select{
+  font:inherit;color:inherit;background:var(--s);
+  border:1px solid var(--ln);border-radius:9px;padding:6px 13px;
+}
+button{
+  cursor:pointer;min-height:36px;
+  transition:transform .42s var(--sp),background .18s ease,border-color .18s ease,color .18s ease;
+}
+button:hover{border-color:var(--ac)}
+button:active{transform:scale(.94)}
+button.on{border-color:var(--ac);color:var(--ac);background:color-mix(in srgb,var(--ac) 13%,var(--s))}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+kbd{border:1px solid var(--ln2);border-bottom-width:3px;border-radius:5px;padding:0 6px;font-size:11px;background:var(--s2)}
+a{color:var(--ac);cursor:pointer;text-decoration:underline wavy 1px;text-underline-offset:4px}
+
+/* HEADER & SLIDING NAV */
+header{
+  position:relative;z-index:10;display:flex;gap:12px;flex-wrap:wrap;align-items:center;
+  padding:11px 20px;border-bottom:1px solid var(--ln);
+  background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);
+}
+header h1{margin:0 auto 0 0;font-size:1.85rem;letter-spacing:-.01em}
+header h1 small{display:block;font:10.5px "IBM Plex Mono",monospace;color:var(--mu);margin-top:2px;letter-spacing:.02em}
+#stat{font-size:13px;color:var(--mu)}
+#stat b{font:italic 1.85rem/1 "Instrument Serif",serif;color:var(--ac);margin-right:3px}
+nav{
+  display:flex;position:relative;background:var(--s);border:1px solid var(--ln);
+  border-radius:99px;padding:3px;box-shadow:inset 0 1px 0 #ffffff12;
+}
+nav button{
+  width:74px;min-height:32px;padding:4px 6px;background:none;border:0;z-index:1;
+  font-size:12.5px;font-weight:500;color:var(--mu);
+}
+nav button.on{background:none;color:var(--ink)}
+#pill{
+  position:absolute;left:3px;top:3px;bottom:3px;width:74px;border-radius:99px;
+  background:color-mix(in srgb,var(--ac) 24%,var(--s2));
+  box-shadow:inset 0 1px #ffffff33,0 4px 12px #0004;
+  transition:transform .52s var(--sp);
+}
+#themes{display:flex;gap:6px;align-items:center}
+#themes button{width:24px;min-height:24px;height:24px;border-radius:50%;padding:0;border:2px solid var(--ln2)}
+#themes .on{outline:2px solid var(--ac);outline-offset:2px}
+#gap{background:var(--ac);color:#14110f;border-color:transparent;font-weight:600;font-size:13px}
+#gap:hover{filter:brightness(1.08)}
+#qs{font-size:13px;display:inline-flex;align-items:center;gap:6px}
+
+/* 35MM FILMSTRIP PROGRESS BAR */
+#strip{
+  position:relative;z-index:9;display:flex;gap:14px;overflow-x:auto;
+  padding:13px 20px 7px;color:#a1988c;
+  background:repeating-linear-gradient(90deg,#fff4 0 7px,#0000 7px 17px) 0 4px/100% 4px no-repeat,#090807;
+  border-bottom:1px solid #ffffff12;
+}
+#strip .g{display:flex;flex-direction:column;min-width:92px}
+#strip .g div{display:flex;gap:3px}
+#strip span{font:10px "IBM Plex Mono",monospace;margin-top:3px;letter-spacing:.04em}
+#strip button{
+  flex:1 0 16px;min-height:24px;padding:0;border:0;border-radius:2px;background:#2f2a25;
+}
+#strip button:hover{transform:translateY(-2px)}
+#strip .mid{background:linear-gradient(to top,var(--ac) 50%,#2f2a25 50%)}
+#strip .done{background:var(--ok)}
+#strip .cur{outline:2px solid #fff;outline-offset:1px}
+
+main{position:relative;z-index:2}
+
+/* MODE 1: ANALOG NOTEBOOK VAULT */
+#notes{display:grid;grid-template-columns:288px minmax(0,1fr) auto}
+aside{
+  position:sticky;top:0;height:calc(100vh - 118px);overflow:auto;
+  padding:16px 14px;border-right:1px solid var(--ln);
+  background:color-mix(in srgb,var(--bg) 65%,transparent);
+}
+aside input{width:100%;font-size:13.5px}
+#filt{display:flex;gap:5px;margin:10px 0}
+#filt button{flex:1;min-height:30px;font-size:12px;padding:3px 6px}
+summary{
+  display:flex;gap:10px;align-items:center;cursor:pointer;list-style:none;
+  padding:10px 4px;border-top:1px solid var(--ln);font-weight:600;font-size:13.5px;line-height:1.25;
+}
+summary::-webkit-details-marker{display:none}
+summary small{display:block;font:10.5px "IBM Plex Mono",monospace;color:var(--mu);font-weight:400;margin-top:2px}
+.ring{
+  flex:0 0 26px;height:26px;border-radius:50%;
+  background:conic-gradient(var(--ac) calc(var(--p)*1%),var(--ln2) 0);
+  mask:radial-gradient(circle,#0000 7.5px,#000 8.5px);
+}
+.u{
+  display:flex;gap:9px;align-items:center;width:100%;text-align:left;
+  background:none;border-color:transparent;font-size:13px;padding:6px 8px;min-height:32px;
+}
+.u *{pointer-events:none}
+.u.on{background:var(--s);border-color:var(--ln);color:var(--ink)}
+.d{flex:0 0 8px;height:8px;border-radius:50%;border:1.5px solid var(--mu)}
+.d.mid{background:linear-gradient(90deg,var(--ac) 50%,#0000 50%);border-color:var(--ac)}
+.d.done{background:var(--ok);border-color:var(--ok)}
+
+article{width:100%;max-width:860px;margin:0 auto;padding:34px 22px 84px}
+.sheet,#flip .face,.paper-sheet{
+  --ink:var(--pi);--s:var(--pa);--ac:var(--pac);
+  --ln:color-mix(in srgb,var(--pi) 15%,transparent);
+  color:var(--ink);background:var(--s);
+}
+.sheet{
+  position:relative;padding:46px 50px 38px 74px;border-radius:4px;
+  box-shadow:0 2px 3px #0005,0 26px 54px #0006;
+  animation:sheetIn .38s var(--exo);
+}
+@keyframes sheetIn{from{opacity:0;transform:translateY(10px)}}
+.sheet:before{
+  content:"";position:absolute;left:46px;top:0;bottom:0;
+  border-left:3px double var(--ac);opacity:.35;
+}
+.tape{
+  position:absolute;top:-13px;left:41%;width:132px;height:28px;
+  background:#d9c79ca8;transform:rotate(-2.3deg);box-shadow:0 1px 4px #0003;
+}
+.sheet h1{font-size:clamp(2.4rem,4.8vw,4rem);line-height:.96;margin:.14em 0 .32em;text-wrap:balance}
+.stamp{
+  position:absolute;right:24px;top:24px;padding:0 14px;border:4px double;
+  color:#a33b2a;font:600 14px/2 "IBM Plex Mono",monospace;letter-spacing:.2em;
+  text-transform:uppercase;transform:rotate(-8deg);opacity:.88;animation:slam .45s var(--sp);
+}
+.stamp.mid{color:#8a6414}.stamp.done{color:#2f6b3a}
+[data-t=linear] .stamp{filter:brightness(1.75)}
+@keyframes slam{from{transform:scale(1.9) rotate(-18deg);opacity:0}}
+.seg{display:inline-flex;border:1px solid var(--ln);border-radius:99px;padding:3px;margin-right:8px}
+.seg button{border:0;border-radius:99px;background:none;color:var(--ink);min-height:30px;font-size:13px;padding:3px 11px}
+.seg .on{background:var(--ink);color:var(--s)}
+.pts{list-style:none;padding:0;margin:22px 0;counter-reset:p;font-size:15.5px}
+.pts li{counter-increment:p;position:relative;padding:12px 0 12px 42px;border-bottom:1px solid var(--ln)}
+.pts li:before{
+  content:counter(p,decimal-leading-zero);position:absolute;left:0;top:12px;
+  font:11.5px/1.9 "IBM Plex Mono",monospace;color:var(--ac);font-weight:600;
+}
+.pts .fx span{
+  font:14px/1.85 "IBM Plex Mono",monospace;
+  background:linear-gradient(#0000 54%,#e8a93a55 54%);box-decoration-break:clone;padding:1px 3px;
+}
+.in li{animation:up .45s var(--exo) both;animation-delay:calc(min(var(--i),10)*45ms)}
+@keyframes up{from{opacity:0;transform:translateY(9px)}}
+.tags-row{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 6px}
+.pill-tag{
+  font:11px "IBM Plex Mono",monospace;padding:3px 9px;border-radius:99px;
+  border:1px solid var(--ln);background:color-mix(in srgb,var(--ac) 10%,transparent);
+}
+
+/* CINEMA CLAPPERBOARD SLATE */
+.slate{
+  --ink:#efe9df;--s:#2a2520;--ln:#fff3;color:var(--ink);background:#171412;
+  border-radius:8px;overflow:hidden;margin:28px 0;transform:rotate(-.45deg);
+  box-shadow:0 14px 28px #0005;
+}
+.clap{height:20px;background:repeating-linear-gradient(115deg,#efe9df 0 22px,#171412 22px 44px)}
+.slate section{padding:16px 22px 20px}
+.slate blockquote{margin:8px 0 16px;font:italic 1.65rem/1.22 "Instrument Serif",Georgia,serif}
+
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:26px;flex-wrap:wrap}
+.card{
+  position:relative;border:1px solid var(--ln);border-radius:12px;padding:18px;margin-top:16px;
+  background:radial-gradient(280px circle at var(--x,50%) var(--y,50%),color-mix(in srgb,var(--ac) 10%,transparent),transparent 70%),var(--s);
+  box-shadow:inset 0 1px 0 #ffffff12;
+}
+textarea{width:100%;min-height:280px;margin-top:18px;font-family:"IBM Plex Mono",monospace;font-size:13px;line-height:1.6}
+#drawer{width:265px;padding:28px 16px;border-left:1px solid var(--ln);background:color-mix(in srgb,var(--bg) 70%,transparent)}
+
+/* MODE 2: REEL SPRINT */
+#reel{max-width:680px;margin:0 auto;padding:26px 20px 60px;text-align:center;perspective:1400px}
+#flip{
+  height:430px;position:relative;margin:18px 0 36px;transform-style:preserve-3d;
+  transition:transform .62s var(--sp);cursor:pointer;
+}
+#flip .face{
+  position:absolute;inset:0;margin:0;overflow:auto;backface-visibility:hidden;
+  padding:28px 34px;border-top:8px solid var(--ac);border-radius:6px;
+  box-shadow:9px 9px 0 -1px #b9ae9a4d,18px 18px 0 -2px #b9ae9a29,0 24px 44px #0007;
+  background:repeating-linear-gradient(#0000 0 31px,var(--ln) 31px 32px),var(--s);
+  line-height:32px;
+}
+#front h1{font-size:clamp(2.2rem,5vw,3.3rem);margin:26px 0 16px;line-height:1.05}
+#front p{font-size:17px;line-height:1.55}
+.back{transform:rotateY(180deg);text-align:left;font-size:14.5px}
+
+/* MODE 3: ARTISTIC KNOWLEDGE CONSTELLATION GRAPH */
+#graph{position:relative;height:calc(100vh - 122px);min-height:520px;overflow:hidden}
+#graph canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#graph canvas:active{cursor:grabbing}
+#tools{
+  position:absolute;top:12px;left:12px;right:12px;z-index:10;
+  display:flex;gap:6px;flex-wrap:wrap;align-items:center;pointer-events:none;
+}
+#tools>*{pointer-events:auto}
+.g-bar{
+  display:flex;gap:4px;align-items:center;flex-wrap:wrap;padding:4px;border-radius:99px;
+  background:color-mix(in srgb,var(--s) 84%,transparent);backdrop-filter:blur(14px);
+  border:1px solid var(--ln);box-shadow:0 10px 26px #0005;
+}
+.g-bar button{font-size:12px;min-height:30px;padding:3px 11px;border-radius:99px;background:none;border-color:transparent}
+.g-bar button.on{background:color-mix(in srgb,var(--ac) 22%,transparent);border-color:color-mix(in srgb,var(--ac) 50%,transparent);color:var(--ink)}
+.g-bar input{min-height:30px;padding:3px 10px;font-size:12px;border-radius:99px;width:130px;background:var(--bg)}
+#gLegend{
+  position:absolute;left:14px;bottom:14px;z-index:10;padding:7px 12px;border-radius:99px;
+  background:color-mix(in srgb,var(--s) 84%,transparent);backdrop-filter:blur(12px);
+  border:1px solid var(--ln);font:11px "IBM Plex Mono",monospace;color:var(--mu);
+  display:flex;gap:12px;align-items:center;flex-wrap:wrap;
+}
+#gLegend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle}
+#ins{
+  position:absolute;right:14px;bottom:14px;z-index:12;width:min(340px,92vw);
+  background:color-mix(in srgb,var(--s) 92%,transparent);backdrop-filter:blur(16px);
+  border:1px solid var(--ln2);border-radius:14px;padding:16px;
+  box-shadow:0 24px 48px #0008;animation:sheetIn .24s var(--exo);
+}
+#ins h3{font-size:1.55rem;margin:4px 0 6px}
+#tip{
+  position:fixed;pointer-events:none;z-index:40;
+  background:color-mix(in srgb,var(--s) 94%,transparent);border:1px solid var(--ln2);
+  padding:5px 10px;border-radius:8px;font-size:12px;box-shadow:0 10px 24px #0007;
+}
+
+/* MODE 4: CREATIVE TEST LAB */
+#quiz{max-width:960px;margin:0 auto;padding:24px 20px 80px}
+.sub-pills{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 18px}
+.sub-pills button{font-size:12.5px;min-height:33px;border-radius:99px}
+.quiz-grid{display:grid;gap:12px;margin-top:14px}
+.opt-btn{
+  width:100%;text-align:left;padding:12px 15px;border-radius:10px;
+  display:flex;gap:10px;align-items:flex-start;background:var(--s2);
+}
+.opt-btn.correct{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--s));color:var(--ink)}
+.opt-btn.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,var(--s));color:var(--ink)}
+.match-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.match-item{
+  width:100%;text-align:left;padding:11px 13px;border-radius:10px;margin-bottom:8px;
+  font-size:13.5px;line-height:1.4;background:var(--s2);
+}
+.match-item.sel{border-color:var(--ac);box-shadow:0 0 0 2px color-mix(in srgb,var(--ac) 35%,transparent)}
+.match-item.matched{border-color:var(--ok);opacity:.55;text-decoration:line-through}
+.order-row{
+  display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;
+  background:var(--s2);border:1px solid var(--ln);margin-bottom:8px;
+}
+.order-row.ok-pos{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--s2))}
+.order-row.bad-pos{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--s2))}
+
+/* MODE 5: PYQs & ASSUMPTION PAPERS */
+#papers{max-width:1020px;margin:0 auto;padding:24px 20px 90px}
+.pyq-card{
+  display:flex;gap:14px;align-items:flex-start;justify-content:space-between;
+  padding:14px 16px;border-radius:12px;border:1px solid var(--ln);background:var(--s);margin-bottom:10px;
+}
+.pyq-card.practiced{border-color:color-mix(in srgb,var(--ok) 55%,var(--ln));background:color-mix(in srgb,var(--ok) 7%,var(--s))}
+.badge{
+  display:inline-block;font:10.5px "IBM Plex Mono",monospace;padding:2px 8px;
+  border-radius:99px;border:1px solid var(--ln2);background:var(--s2);color:var(--mu);margin-right:5px;
+}
+.badge.hi{border-color:color-mix(in srgb,var(--ac) 55%,transparent);color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,transparent)}
+.badge.ok{border-color:color-mix(in srgb,var(--ok) 55%,transparent);color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.paper-sheet{
+  position:relative;border-radius:4px;padding:34px 40px;margin-top:16px;
+  box-shadow:0 2px 4px #0004,0 24px 52px #0006;border-top:6px solid var(--ac);
+}
+.rgpv-head{
+  text-align:center;border-bottom:2px double var(--ln);padding-bottom:14px;margin-bottom:18px;
+}
+.rgpv-head h2{font-size:2.1rem;margin:4px 0}
+.rgpv-meta{
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
+  font:12px "IBM Plex Mono",monospace;margin-top:10px;padding-top:8px;border-top:1px dashed var(--ln);
+}
+.q-block{
+  padding:14px 0;border-bottom:1px solid var(--ln);
+}
+.q-block.chosen{background:color-mix(in srgb,var(--ac) 8%,transparent);margin:0 -14px;padding:14px;border-radius:8px}
+.hint-box{
+  margin-top:10px;padding:10px 14px;border-radius:8px;font-size:13.5px;
+  background:color-mix(in srgb,var(--ink) 7%,transparent);border-left:3px solid var(--ac);
+}
+
+/* WIDGET SVGs */
+svg.viz{width:100%;height:auto;display:block}
+svg.viz text{fill:var(--ink);font:12px "IBM Plex Mono",monospace}
+.draw{stroke:var(--ac);stroke-width:2;fill:none;stroke-dasharray:1;animation:d .75s var(--exo)}
+@keyframes d{from{stroke-dashoffset:1}}
+.stack-box{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.stack-cell{
+  font:13px "IBM Plex Mono",monospace;padding:5px 10px;border-radius:6px;
+  border:1px solid var(--ac);background:color-mix(in srgb,var(--ac) 16%,transparent);
+}
+
+/* DIALOG */
+dialog{
+  background:var(--s);color:var(--ink);border:1px solid var(--ln2);border-radius:14px;
+  width:min(540px,92vw);box-shadow:0 30px 80px #000a;padding:16px;
+}
+dialog::backdrop{background:#000a;backdrop-filter:blur(4px)}
+dialog input{width:100%}
+#swr{max-height:55vh;overflow:auto;margin-top:10px}
+
+@media(max-width:860px){
+  #notes{display:flex;flex-direction:column}
+  aside{order:3;position:static;height:auto;border-right:0;border-top:1px solid var(--ln)}
+  #drawer{width:auto;border-left:0;border-top:1px solid var(--ln)}
+  article{padding:24px 12px}
+  .sheet{padding:56px 18px 24px 28px}
+  .sheet:before{left:14px}
+  .paper-sheet{padding:22px 16px}
+  .match-cols{grid-template-columns:1fr}
+  header{gap:8px;padding:10px 12px}
+  header h1{font-size:1.5rem}
+  header h1 small{display:none}
+  nav{order:4;width:100%;justify-content:center}
+  nav button{flex:1;width:auto}
+  #pill{width:calc(20% - 2px)}
+  #qs{display:none}
+}
+@media(prefers-reduced-motion:reduce){*,:before,:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Study vault<small>RGPV AIML · Sem III · AL-301–305</small></h1>
+  <span class="n" id="stat"></span>
+  <nav role="tablist">
+    <button data-m="notes" role="tab">Notes</button>
+    <button data-m="reel" role="tab">Reel</button>
+    <button data-m="graph" role="tab">Graph</button>
+    <button data-m="quiz" role="tab">Test Lab</button>
+    <button data-m="papers" role="tab">Papers</button>
+    <i id="pill"></i>
+  </nav>
+  <div id="themes">
+    <button data-th="espresso" style="background:#e5925e" aria-label="Espresso theme" title="Espresso"></button>
+    <button data-th="linear" style="background:#6e8bff" aria-label="Linear theme" title="Linear"></button>
+    <button data-th="paper" style="background:#f3efe7" aria-label="Puranpaper theme" title="Puranpaper"></button>
+  </div>
+  <button id="gap">Study next gap</button>
+  <button id="qs">Search <kbd>Ctrl K</kbd></button>
+</header>
+
+<div id="strip" aria-label="Unit progress filmstrip"></div>
+
+<main>
+  <!-- MODE 1: NOTES -->
+  <section id="notes">
+    <aside>
+      <input id="q" placeholder="Search 26 syllabus units...">
+      <div id="filt"></div>
+      <div id="tree"></div>
+    </aside>
+    <article id="note"></article>
+    <div id="drawer" hidden></div>
+  </section>
+
+  <!-- MODE 2: REEL SPRINT -->
+  <section id="reel" hidden>
+    <p><button id="rf"></button> <span class="n" id="count"></span></p>
+    <div id="flip" tabindex="0">
+      <div class="card face" id="front"></div>
+      <div class="card face back" id="back"></div>
+    </div>
+    <p>
+      <button id="prev">← Prev</button>
+      <button id="lock">Lock ✓</button>
+      <button id="deep">Deep note</button>
+      <button id="next">Next →</button>
+    </p>
+    <p class="n" style="font-size:12px;color:var(--mu)"><kbd>Space</kbd> flip &nbsp; <kbd>←</kbd> <kbd>→</kbd> navigate &nbsp; Hover card for 3D tilt</p>
+  </section>
+
+  <!-- MODE 3: ARTISTIC VISUAL GRAPH -->
+  <section id="graph" hidden>
+    <canvas id="gCanvas"></canvas>
+    <div id="tools"></div>
+    <div id="gLegend">
+      <span><i style="background:var(--ok)"></i>Done</span>
+      <span><i style="background:var(--ac)"></i>Mid-Sem</span>
+      <span><i style="background:var(--bad)"></i>Gap</span>
+      <span><i style="background:var(--ac2)"></i>Wikilink Comet</span>
+      <span>Scroll zoom · Drag pan/node · Dbl-click open</span>
+    </div>
+    <div id="ins" hidden></div>
+    <div id="tip" hidden></div>
+  </section>
+
+  <!-- MODE 4: CREATIVE TEST LAB -->
+  <section id="quiz" hidden></section>
+
+  <!-- MODE 5: PAST 5 YEARS PYQs & 3 ASSUMPTION PAPERS PER SUBJECT -->
+  <section id="papers" hidden></section>
+</main>
+
+<dialog id="sw">
+  <input id="swq" placeholder="Jump to any of the 26 units (e.g. AVL, Bayes, Alpha-Beta, Virtual)...">
+  <div id="swr"></div>
+</dialog>
+
+<script>
+const SUB = {
+  "301": { name: "Technical Communication", marks: "70 End + 20 Mid + 10 Assign (100M)", color: "#e5925e" },
+  "302": { name: "Probability & Statistics", marks: "70 End + 20 Mid + 10 Assign (100M)", color: "#67b8e8" },
+  "303": { name: "Data Structures", marks: "70 End + 20 Mid + 10 Assign + 50 Lab (150M)", color: "#f07178" },
+  "304": { name: "Artificial Intelligence", marks: "70 End + 20 Mid + 10 Assign + 50 Lab (150M)", color: "#b69cf7" },
+  "305": { name: "OOP & Methodology (OOPM)", marks: "70 End + 20 Mid + 10 Assign + 50 Lab (150M)", color: "#5fc992" }
+};
+const HUBS = Object.keys(SUB);
+
+// COMPLETE OFFICIAL RGPV B.TECH AIML SEM III SYLLABUS (26 UNITS ACROSS AL-301 TO AL-305; PYTHON EXCLUDED)
+const UNITS_DATA = [
+  // AL-301 (5 Units)
+  { c:"301", u:1, t:"Technical Communication Skills",
+    tags:["Process & Scope","Globalisation","Unity · Brevity · Clarity"],
+    pts:[
+      "Process of Communication: Sender → Encoding → Message → Channel → Receiver → Decoding → Feedback loop.",
+      "Scope of Technical Communication: upward, downward, horizontal, and diagonal flows inside engineering organizations.",
+      "Relevance & Importance in a Globalized World: cross-border teams demand plain, unambiguous, culturally aware language.",
+      "Forms of Communication: oral, written, visual/graphical, formal vs. informal (grapevine).",
+      "Unity, Brevity & Clarity: Unity keeps one central idea per paragraph; Brevity strips redundancy without losing meaning; Clarity removes jargon/ambiguity.",
+      "Links into [[Types & Barriers of Communication]] and [[Writing & Speaking Skills]]."
+    ],
+    q:"Explain the process, scope, and role of Unity, Brevity, and Clarity in technical communication. (RGPV Nov 2022)"
+  },
+  { c:"301", u:2, t:"Types & Barriers of Communication",
+    tags:["Verbal vs NVC","Barriers","Soft Skills"],
+    pts:[
+      "Verbal vs. Non-Verbal Communication (NVC): spoken/written words vs. unspoken cues that carry attitude and emphasis.",
+      "Classification of NVC: Kinesics (body language, posture, eye contact), Proxemics (space), Paralanguage (pitch, tone, pace), Chronemics (time), Haptics (touch), Appearance.",
+      "Barriers to Communication: Physical (noise, distance), Semantic/Linguistic (jargon, ambiguity), Psychological (bias, stress), Cultural, Organizational, Perceptual.",
+      "Communicating Globally & Culture: high-context vs. low-context cultures, avoiding idioms and ethnocentric phrasing.",
+      "Soft Skills: Interpersonal communication, Active Listening, Persuasion (ethos/pathos/logos), Negotiation (win-win), and Delivering Bad News (buffer → reason → bad news → positive close).",
+      "Applied during [[Job Interviews, GD & Presentations]]."
+    ],
+    q:"Classify Non-Verbal Communication (NVC) and explain major barriers to communication in detail. (RGPV Nov 2022)"
+  },
+  { c:"301", u:3, t:"Writing & Speaking Skills",
+    tags:["Technical Reports","7 C's","Memos & Letters","Public Speaking"],
+    pts:[
+      "Traits of Technical Writing: accuracy, objectivity, conciseness, logical structure, audience focus, and visual support.",
+      "Principles of Business Writing (7 C's): Completeness, Conciseness, Consideration, Concreteness, Clarity, Courtesy, Correctness.",
+      "Memos vs. Letters: Memos are internal (To/From/Date/Subject header, no salutation); Business Letters are external (letterhead, inside address, salutation, complimentary close).",
+      "Technical Report Structure: Title Page, Abstract/Executive Summary, Table of Contents, Introduction, Methodology, Results/Discussion, Conclusion, Recommendations, References, Appendices.",
+      "Types of Reports & Research Papers: Periodic, Progress, Feasibility, Lab/Project reports; IMRaD structure for research papers.",
+      "Speaking Skills: Audience awareness, voice modulation, vocabulary & paralanguage, combating stage nervousness, speaking to one vs. one thousand, mock presentations."
+    ],
+    q:"Explain the traits of technical writing, the 7 C's of business writing, and the format & structure of a Technical Report. (RGPV Nov 2022)"
+  },
+  { c:"301", u:4, t:"Job Interviews, GD & Presentations",
+    tags:["Resume & Cover Letter","Interview Prep","GD Argumentation"],
+    pts:[
+      "Preparing for Interviews: self-assessment (SWOT), researching the company/role, STAR method (Situation, Task, Action, Result).",
+      "Drafting Effective Resume & Application Letter: reverse-chronological layout, measurable achievements, tailored cover letter with enclosures.",
+      "Dress, Decorum & Delivery: professional attire, firm handshake, posture, eye contact, and using NVC positively.",
+      "Handling Interviews & Turbulence: staying composed during stress interviews, deflecting hostile/trick questions with facts, clarifying ambiguous prompts.",
+      "Group Discussion (GD): Objective, Method, Focus, Content, Style, and Argumentation skills (initiating, summarizing, constructive disagreement).",
+      "Individual Presentations: Audience awareness, body language (kinesics), voice delivery, slide minimalism, and Q&A control. Connects with [[Grammar, Phonetics & Tone]]."
+    ],
+    q:"Write a letter of application along with your resume for the post of Software Engineer at TCS, Mumbai. Also discuss style and argumentative skills in GD. (RGPV Nov 2022)"
+  },
+  { c:"301", u:5, t:"Grammar, Phonetics & Tone",
+    tags:["Common Errors","Syllables","Rising/Falling Tone","Personality"],
+    pts:[
+      "Basics & Advanced Grammar: subject-verb agreement, tense consistency, modifiers, active vs. passive voice, prepositions, articles.",
+      "Common Errors in Writing & Speaking: dangling modifiers, comma splices, redundancy ('return back'), pronoun-antecedent mismatch.",
+      "Vocabulary: General vs. Technical vocabulary, root words, collocations, precision over verbosity.",
+      "Pronunciation Etiquette & Phonetics: Syllables (units of pronunciation containing a vowel sound, e.g., com-pu-ter = 3), Vowel sounds (monophthongs/diphthongs), Consonant sounds.",
+      "Intonation (Tone): Rising tone (↗) for yes/no questions, polite requests, uncertainty; Falling tone (↘) for statements, WH-questions, commands.",
+      "Flow in Speaking & Professional Personality: speaking with purpose, pausing for emphasis, ethical conduct, adaptability, and leadership presence."
+    ],
+    q:"Explain rising tone and falling tone with examples, define syllables, and discuss common errors in speaking and writing. (RGPV Nov 2022 / IMP)"
+  },
+
+  // AL-302 (6 Units)
+  { c:"302", u:1, t:"Basic Probability & Chebyshev",
+    tags:["Probability Spaces","Poisson Limit","Expectation","Chebyshev"],
+    pts:[
+      "Probability Spaces & Axioms: sample space S, event algebra, P(A|B) = P(A∩B)/P(B), independence P(A∩B) = P(A)P(B).",
+      "Discrete & Independent Random Variables: PMF Σp(x) = 1, sums of independent RVs, infinite sequences of Bernoulli trials, Multinomial distribution.",
+      "Expectation & Variance Properties: E(X₁+…+Xₙ) = E(X₁)+…+E(Xₙ), E(aX+b) = aE(X)+b, Var(X) = E[X²] − (E[X])², Var(aX+b) = a²Var(X).",
+      "Poisson Approximation to Binomial: as n → ∞, p → 0 with np = λ (finite), C(n,r)pʳ(1−p)ⁿ⁻ʳ → e⁻λ·λʳ / r!.",
+      "Moments & Correlation Coefficient: raw moments μ'ᵣ, central moments μᵣ, and correlation between random variables.",
+      "Chebyshev's Inequality: P(|X − μ| ≥ kσ) ≤ 1/k² (gives distribution-free tail bounds). Leads into [[Continuous Probability Distributions]]."
+    ],
+    q:"State Chebyshev's inequality and prove that Poisson distribution is a limiting case of Binomial distribution when n→∞, p→0, np=m. (RGPV Jan & Dec 2023)"
+  },
+  { c:"302", u:2, t:"Continuous Probability Distributions",
+    tags:["PDF & CDF","Normal","Exponential","Gamma","MGF"],
+    pts:[
+      "Continuous Random Variables: PDF f(x) ≥ 0 with ∫₋∞^∞ f(x)dx = 1; CDF F(x) = P(X ≤ x) = ∫₋∞^x f(t)dt; finding unknown constant K.",
+      "Exponential Distribution: f(x) = λe⁻λx (x ≥ 0); Mean = 1/λ, Variance = 1/λ², MGF = λ/(λ−t), memoryless property P(X>s+t|X>s) = P(X>t).",
+      "Gamma Distribution: f(x) = (λᵃ/Γ(a)) xᵃ⁻¹ e⁻λx (x > 0); Mean = a/λ, Variance = a/λ², MGF = (1 − t/λ)⁻ᵃ; sums of independent exponentials.",
+      "Normal Distribution: f(x) = (1/(σ√(2π))) exp(−(x−μ)²/(2σ²)); symmetric bell curve, mean = median = mode = μ, 68-95-99.7 rule.",
+      "Standard Normal Z-transform: Z = (X − μ)/σ ~ N(0,1); use Z-table for P(a ≤ X ≤ b) and tail probabilities.",
+      "Directly powers [[Basic Statistics, Correlation & Regression]] and [[Applied Statistics & Large Samples]]."
+    ],
+    q:"Define Exponential and Gamma distributions; derive their mean, variance, and MGF. Also solve continuous PDF constant K problems. (RGPV Nov 2022, Jan & Dec 2023)"
+  },
+  { c:"302", u:3, t:"Bivariate Distributions & Bayes' Rule",
+    tags:["Joint PDF","Marginals","Sums & Quotients","Bayes Theorem"],
+    pts:[
+      "Bivariate Distributions: Joint PMF/PDF f(x,y) ≥ 0 with ∬ f(x,y)dxdy = 1; joint CDF F(x,y).",
+      "Marginal Densities: fₓ(x) = ∫ f(x,y)dy and fᵧ(y) = ∫ f(x,y)dx; Independence iff f(x,y) = fₓ(x)·fᵧ(y).",
+      "Conditional Densities: f(x|y) = f(x,y) / fᵧ(y) and f(y|x) = f(x,y) / fₓ(x); conditional expectation E(X|Y).",
+      "Distribution of Sums & Quotients: convolution for Z = X + Y and Jacobian transformation for Z = X / Y.",
+      "Bivariate Normal Distribution PDF: parameterized by μₓ, μᵧ, σₓ, σᵧ, and correlation ρ ∈ (−1,1).",
+      "Bayes' Theorem: P(Hᵢ|E) = P(E|Hᵢ)P(Hᵢ) / Σⱼ P(E|Hⱼ)P(Hⱼ). Core foundation for AI [[Uncertainty, Bayes & Knowledge Structures]]."
+    ],
+    q:"Write the PDF of Bivariate Normal Distribution. State Bayes' theorem and solve the Doctor A disease diagnosis probability problem. (RGPV Nov 2022 & Dec 2023)"
+  },
+  { c:"302", u:4, t:"Basic Statistics, Correlation & Regression",
+    tags:["Moments","Skewness & Kurtosis","Karl Pearson","Rank Correlation"],
+    pts:[
+      "Measures of Central Tendency & Dispersion: Mean, Median, Mode (merits/demerits), Variance, Standard Deviation.",
+      "Moments, Skewness & Kurtosis: β₁ = μ₃²/μ₂³ (skewness), β₂ = μ₄/μ₂² (kurtosis: <3 platykurtic, =3 mesokurtic, >3 leptokurtic).",
+      "Statistical Parameters of Key Distributions: Binomial (μ=np, σ²=npq), Poisson (μ=λ, σ²=λ), Normal (μ, σ²).",
+      "Karl Pearson's Correlation Coefficient: r = Cov(X,Y)/(σₓσᵧ) ∈ [−1, 1]; measures linear strength.",
+      "Spearman's Rank Correlation: R = 1 − 6Σd² / (n(n²−1)) (with tie correction m(m²−1)/12 when ranks repeat).",
+      "Linear Regression: lines of regression y on x (y − ȳ = bᵧₓ(x − x̄)) and x on y; property r² = bᵧₓ · bₓᵧ."
+    ],
+    q:"Define skewness and kurtosis (obtain β₁ and β₂ for f(x)=y₀x(2−x) on [0,2]), and compute Karl Pearson's correlation & regression lines. (RGPV Jan & Dec 2023)"
+  },
+  { c:"302", u:5, t:"Applied Statistics & Large Samples",
+    tags:["Least Squares","2nd-Degree Parabola","Z-Tests (n≥30)"],
+    pts:[
+      "Curve Fitting by Method of Least Squares: minimize Σ(yᵢ − ŷᵢ)² to get normal equations.",
+      "Straight Line Fit (y = a + bx): Σy = na + bΣx, Σxy = aΣx + bΣx².",
+      "Second-Degree Parabola Fit (y = a + bx + cx²): 3 normal equations for Σy, Σxy, Σx²y (shift origin X = x − x̄ to simplify!).",
+      "General Curves: exponential y = aeᵇˣ (take ln), power y = axᵇ (take log-log).",
+      "Large Sample Z-Tests (n ≥ 30): Single proportion z = (p−P)/√(PQ/n), Difference of proportions, Single mean z = (x̄−μ)/(σ/√n), Difference of means, Difference of SDs.",
+      "Critical Values (Two-tailed): |z| > 1.96 rejects H₀ at 5% L.O.S.; |z| > 2.58 rejects at 1% L.O.S. Compare with [[Small Sample Tests (t, F, Chi-Square)]]."
+    ],
+    q:"Fit a second-degree parabola y = a + bx + cx² using least squares, and test significance for a sample of 49 tyres (mean 15200 km vs 15150 km, σ=1200) at 5% L.O.S. (RGPV Nov 2022 & Dec 2023)"
+  },
+  { c:"302", u:6, t:"Small Sample Tests (t, F, Chi-Square)",
+    tags:["Student's t-test","F-test","Chi-Square χ²"],
+    pts:[
+      "Small Sample Assumption (n < 30): population σ unknown; use Bessel's unbiased variance s² = Σ(xᵢ−x̄)² / (n−1).",
+      "Student's t-Test (Single Mean): t = (x̄ − μ) / (s/√n) with df = n − 1.",
+      "Student's t-Test (Difference of Means): pooled variance S² = ((n₁−1)s₁² + (n₂−1)s₂²)/(n₁+n₂−2) with df = n₁ + n₂ − 2; also test for correlation coefficient.",
+      "Snedecor's F-Test (Ratio of Variances): F = S₁² / S₂² (always place larger variance on top!) with df = (n₁−1, n₂−1).",
+      "Chi-Square (χ²) Test of Goodness of Fit: χ² = Σ (Oᵢ − Eᵢ)² / Eᵢ; conditions: N ≥ 50, expected frequency Eᵢ ≥ 5 (pool small cells).",
+      "Chi-Square Test of Independence of Attributes: contingency table df = (r−1)(c−1); e.g. 2×2 table has df = 1 (critical value 3.841 at 5%)."
+    ],
+    q:"Apply the t-test (26 bulbs), F-test (ratio of variances), and χ² test of independence (8000 graduates table, χ²₀.₀₅(1)=3.841). (RGPV Nov 2022 & Jan 2023)"
+  },
+
+  // AL-303 (5 Units)
+  { c:"303", u:1, t:"Intro, Arrays & Linked Lists",
+    tags:["ADT & Complexity","Row/Col Major","Singly/Doubly/Circular","Polynomials"],
+    pts:[
+      "Data & Information; Classification of Data Structures: Primitive vs. Non-Primitive; Linear (Array, List, Stack, Queue) vs. Non-Linear (Tree, Graph).",
+      "Abstract Data Types (ADT): mathematical specification of operations separated from memory implementation; Time & Space cost estimation (O, Ω, Θ).",
+      "Arrays & Memory Addressing: 1D/2D/3D Row-Major vs. Column-Major address calculation; Static vs. Dynamic arrays.",
+      "Singly Linked List: node (data + next pointer), memory representation, traversal, insertion at start/middle/end, deletion — O(1) insert at known node, O(n) search.",
+      "Doubly & Circular Linked Lists: prev+next pointers allow O(1) reverse traversal; circular tail links back to head (no NULL terminator).",
+      "Applications: Polynomial addition/multiplication using linked lists, sparse matrices. Flows into [[Stacks, Queues & Recursion]]."
+    ],
+    q:"Define ADT, explain classification of data structures, compute 3D array addresses, and write an algorithm to insert a node at a specific position in a Singly Linked List. (RGPV Dec 2023, Dec 2024, Dec 2025)"
+  },
+  { c:"303", u:2, t:"Stacks, Queues & Recursion",
+    tags:["Infix→Postfix","Tower of Hanoi","Circular Queue","Deque & Priority Queue"],
+    pts:[
+      "Stack as ADT (LIFO): Push, Pop, Peek, IsEmpty, IsFull; Array vs. Linked List implementations; Multiple stacks in one array.",
+      "Stack Applications: Infix → Postfix/Prefix conversion using operator precedence stack; Postfix expression evaluation; reversing a stack.",
+      "Recursion & Tower of Hanoi: base case + call stack frames; Tower of Hanoi recurrence T(n) = 2T(n−1) + 1 = 2ⁿ − 1 moves.",
+      "Queue as ADT (FIFO): Enqueue at rear, Dequeue at front; linear queue false-overflow problem.",
+      "Circular Queue: wrap-around arithmetic rear = (rear + 1) % size, front = (front + 1) % size; eliminates wasted slots.",
+      "Deque (Double-Ended Queue) & Priority Queue: input/output-restricted Deques; Priority Queue (heap-backed); Queue simulation in OS/networks. Drives DFS/BFS in [[Graphs, MST & Dijkstra]]."
+    ],
+    q:"Convert infix A + (B + D)/E − F*(G + H/K) to postfix, evaluate postfix ABC*D/+, and explain Circular Queue & Deque operations. (RGPV Dec 2023, Dec 2024, Dec 2025)"
+  },
+  { c:"303", u:3, t:"Trees, BST, AVL & Multi-Way Trees",
+    tags:["BST & Traversals","AVL Rotations","Heap","B/B+/B*/Red-Black"],
+    pts:[
+      "Tree Terminologies: Root, Height, Depth, Level, Order, Degree of node/tree, Forest, Complete vs. Full Binary Tree, Threaded Binary Tree.",
+      "Binary Search Tree (BST): left < root < right; Inorder (gives sorted output!), Preorder, Postorder traversals; Insert, Search, Delete (0/1/2 children); reconstructing tree from Inorder + Preorder.",
+      "AVL Tree (Height-Balanced BST): Balance Factor BF = h(left) − h(right) ∈ {−1, 0, +1}; 4 rotations: LL (right), RR (left), LR (left then right), RL (right then left); O(log n) guaranteed.",
+      "Heap: Complete binary tree; Max-Heap (parent ≥ child) & Min-Heap; array index children 2i+1, 2i+2; O(log n) insert/extract.",
+      "Multi-Way & Balanced Search Trees: B-Tree (disk-friendly balanced m-way), B+ Tree (all data in linked leaves → ideal for DBMS indexing), B* Tree (2/3 full nodes), Red-Black Tree (color-balanced, fewer rotations than AVL).",
+      "Compare tree search with AI [[AI Fundamentals & Heuristic Search]]."
+    ],
+    q:"Construct an AVL tree for 16, 23, 9, 163, 64, 29, 73, 83, 90, 96 showing LL/RR/LR/RL rotations, and explain B+ Trees & Red-Black Trees. (RGPV Dec 2023, Dec 2024, Dec 2025)"
+  },
+  { c:"303", u:4, t:"Graphs, MST & Dijkstra",
+    tags:["Adj Matrix/List/Multi-List","BFS & DFS","Kruskal & Prim","Dijkstra"],
+    pts:[
+      "Graph Classification: Directed vs. Undirected, Weighted vs. Unweighted, Cyclic vs. Acyclic, Connected components.",
+      "Memory Representations: Adjacency Matrix O(V²) space (fast edge lookup), Adjacency List O(V+E) space (best for sparse graphs), Adjacency Multi-list.",
+      "Graph Traversals: BFS (uses Queue, level-order, shortest path in unweighted graphs) vs. DFS (uses Stack/Recursion, cycle detection, topological sort) — both O(V+E).",
+      "Minimum Spanning Tree (MST): connects all V vertices with V−1 edges of minimum total weight, no cycles.",
+      "Kruskal's vs. Prim's MST: Kruskal sorts all edges globally + Union-Find (O(E log E), great for sparse); Prim grows a single tree greedily from start vertex (O(E log V) with heap).",
+      "Dijkstra's Shortest Path: greedy single-source shortest path for non-negative edge weights (fails on negative weights!). Connects to [[AI Fundamentals & Heuristic Search]]."
+    ],
+    q:"Explain Adjacency Matrix vs. List, contrast DFS and BFS with algorithms, and write Prim's/Kruskal's MST & Dijkstra's shortest path algorithms. (RGPV Dec 2023, Dec 2024, Dec 2025)"
+  },
+  { c:"303", u:5, t:"Sorting, Searching, Hashing & Case Studies",
+    tags:["Quick/Merge/Heap/Shell/Radix","Binary Search","Hashing Collisions","OS & DBMS"],
+    pts:[
+      "Quadratic Sorts: Bubble, Selection, Insertion (O(n²) worst; Insertion is O(n) best on nearly sorted); Shell Sort (gap-based Insertion).",
+      "Log-Linear & Non-Comparison Sorts: Merge Sort (O(n log n) guaranteed, stable, O(n) space); Quick Sort (O(n log n) avg, O(n²) worst, in-place); Heap Sort (O(n log n) worst, in-place); Radix Sort (O(d(n+k))).",
+      "Searching: Sequential/Linear Search O(n) vs. Binary Search O(log n) (REQUIRES sorted array first! — classic RGPV exam trap).",
+      "Hashing & Indexing: Hash function h(k) = k mod m, Load factor α = n/m; Collision resolution via Separate Chaining, Linear Probing, Quadratic Probing, and Double Hashing.",
+      "Case Studies (OS & DBMS): Ready queues & CPU scheduling (Priority/Circular Queues), Virtual memory & file systems (Trees/Graphs), DBMS indexing (B+ Trees & Hash Indexes).",
+      "Notice how DBMS & OS structures mirror [[OOP Collections, Exceptions & Case Studies]]."
+    ],
+    q:"Trace Quick Sort on 55, 72, 12, 45, 88, 38, 27, 33, 91, 80; apply Binary Search; and hash keys {2341, 4234, 2839, 430, 22, 397, 3920} mod 7 using Chaining, Linear Probing & Double Hashing. (RGPV Dec 2023, Dec 2024, Dec 2025)"
+  },
+
+  // AL-304 (5 Units)
+  { c:"304", u:1, t:"AI Fundamentals & Heuristic Search",
+    tags:["Production Systems","Hill Climbing","Best-First","A* & AO*"],
+    pts:[
+      "Fundamentals of AI: Definition of Intelligence, History & evolution, Motivation, Goals, and Contributions of AI to modern technology & human life.",
+      "Production Systems: 4 components — Global Database (state), Production Rules (IF-THEN), Control Strategy, Rule Applier; Characteristics (monotonic, partially commutative, decomposable).",
+      "Search Space & Hill Climbing: Simple & Steepest-Ascent Hill Climbing; pitfalls: Local Maxima, Plateaus, Ridges (fix via backtracking / simulated annealing).",
+      "Best-First Search (Greedy): expands node with lowest heuristic h(n) using OPEN/CLOSED priority lists; fast but not optimal.",
+      "A* Search Algorithm: f(n) = g(n) + h(n); optimal & complete when h(n) is admissible (never overestimates true cost h*(n)); underestimation expands more nodes, overestimation loses optimality.",
+      "AO* Search (AND-OR Graphs): solves problem-reduction graphs by propagating updated costs bottom-up. Builds on [[Graphs, MST & Dijkstra]]."
+    ],
+    q:"Explain Production Systems, Best-First Search, A* algorithm (including admissibility & over/underestimation), and AO* search. (RGPV Nov 2022 & June 2023)"
+  },
+  { c:"304", u:2, t:"Knowledge Representation & Logic",
+    tags:["Propositional vs Predicate","Resolution Refutation","Deduction","Non-Monotonic"],
+    pts:[
+      "Knowledge Representation (KR): mapping domain facts into formal symbols; 4 key KR problems — inferential adequacy, representational adequacy, inferential efficiency, acquisitional efficiency.",
+      "Propositional vs. Predicate Logic (FOPL): Propositional has atomic true/false statements (no variables); Predicate logic adds objects, predicates, functions, and quantifiers (∀, ∃).",
+      "CNF Conversion for Resolution: eliminate → and ↔, move ¬ inward (De Morgan), standardize variables, Skolemize ∃, drop ∀, distribute ∨ over ∧.",
+      "Resolution Refutation & Theorem Proving: negate the goal, add to KB in CNF, repeatedly resolve complementary literals until the Empty Clause (□ / NIL) is derived.",
+      "Deduction & Inferencing: Modus Ponens, Modus Tollens, Unification (finding Most General Unifier — MGU).",
+      "Monotonic vs. Non-Monotonic Reasoning: Monotonic never retracts old truths when new facts arrive; Non-Monotonic (default logic, TMS) revises conclusions when new evidence contradicts assumptions."
+    ],
+    q:"Compare Propositional and Predicate Logic, explain problems in knowledge representation, and prove a goal using Resolution Refutation. (RGPV Nov 2022 & June 2023)"
+  },
+  { c:"304", u:3, t:"Uncertainty, Bayes & Knowledge Structures",
+    tags:["Bayes' Theorem","Semantic Nets","Frames & Scripts","Conceptual Dependency"],
+    pts:[
+      "Causes of Uncertainty in AI: incomplete data, noisy sensors, vague rules, non-deterministic environments.",
+      "Probabilistic Reasoning & Bayes' Theorem: updating posterior belief P(H|E) from prior P(H) and likelihood P(E|H); directly linked to [[Bivariate Distributions & Bayes' Rule]].",
+      "Semantic Networks: directed labeled graphs (nodes = objects/concepts, arcs = IS-A, HAS-A, PART-OF); supports property inheritance; Partitioned Semantic Nets handle quantifiers.",
+      "Frames, Schemas & Scripts: Frames = structured slot-and-filler records with default values & procedural attachments; Scripts (Schank) = stereotyped event sequences (e.g., restaurant: props, roles, entry, scenes, results).",
+      "Conceptual Dependency (CD): language-independent representation of meaning using primitive acts (ATRANS, PTRANS, MTRANS, INGEST, PROPEL).",
+      "Forward vs. Backward Reasoning: Forward (data-driven, facts → goal) vs. Backward (goal-driven, hypothesis → supporting facts). Drives [[Expert Systems Architecture]]."
+    ],
+    q:"Explain Bayes' theorem in AI, contrast Forward vs. Backward reasoning, and explain Semantic Networks, Frames, Scripts, and Conceptual Dependency. (RGPV Nov 2022 & June 2023)"
+  },
+  { c:"304", u:4, t:"Game Playing, Planning & NLP",
+    tags:["Minimax","Alpha-Beta Cut-Off","Block World","NLP Components"],
+    pts:[
+      "Adversarial Game Playing & Minimax: two-player zero-sum games; MAX maximizes utility, MIN minimizes it; backed-up values propagate bottom-up from terminal leaves.",
+      "Alpha-Beta Pruning (Cut-Offs): α = best value MAX can guarantee, β = best value MIN can guarantee; PRUNE remaining siblings whenever α ≥ β; reduces effective branching from O(bᵈ) to O(b^(d/2)).",
+      "Planning & Block World Problem: robotics planning (STRIPS operators: Preconditions, Add list, Delete list; predicates ON(A,B), ONTABLE(B), CLEAR(A), HOLDING(A), ARMEMPTY).",
+      "Introduction to Understanding & NLP: enabling machines to parse, interpret, and generate human language.",
+      "5 Components / Stages of NLP: Morphological/Lexical analysis → Syntactic analysis (parsing) → Semantic analysis → Discourse integration → Pragmatic analysis.",
+      "Application of NLP in Expert Systems: natural-language query interfaces, knowledge extraction from text, and human-readable explanations. Connects with [[Expert Systems Architecture]]."
+    ],
+    q:"Trace Minimax & Alpha-Beta cut-offs on a game tree, explain the Block World planning problem, and describe NLP components & applications to Expert Systems. (RGPV Nov 2022 & June 2023)"
+  },
+  { c:"304", u:5, t:"Expert Systems Architecture",
+    tags:["ES Components","Inference Engine","Forward/Backward Chaining","Limitations & Shells"],
+    pts:[
+      "Expert System (ES) & Characteristics: AI software emulating human domain experts (e.g., MYCIN, DENDRAL); high performance, understandable, reliable, responsive.",
+      "Requirements & Core Components: Knowledge Base (facts + IF-THEN rules), Inference Engine (reasoning core), Working Memory, Knowledge Acquisition module, Explanation Facility (WHY/HOW), User Interface.",
+      "Inference Engine Chaining: Forward Chaining (data-driven, best for monitoring/configuration) vs. Backward Chaining (goal-driven, best for medical/fault diagnosis).",
+      "Expert System Development Environment (ESDE): shells (CLIPS, JESS), rule editors, debugging & validation tools, knowledge engineers + domain experts.",
+      "Benefits of ES: 24/7 availability, preserves scarce expertise, consistent decisions, rapid training & explanation.",
+      "Limitations of ES: knowledge acquisition bottleneck, lack of common sense, brittle outside narrow domain, cannot self-learn like modern ML."
+    ],
+    q:"Draw and explain the components, characteristics, capabilities, benefits, and limitations of an Expert System, highlighting backward chaining in the Inference Engine. (RGPV Nov 2022 & June 2023)"
+  },
+
+  // AL-305 (5 Units)
+  { c:"305", u:1, t:"OOP Thinking & Fundamentals",
+    tags:["POP vs OOP","Object Model","Type Conversion","Arrays & I/O"],
+    pts:[
+      "Procedural (POP) vs. Object-Oriented Programming (OOP): POP focuses on functions & top-down decomposition (data exposed globally); OOP binds data + methods into objects (bottom-up, secure).",
+      "Core Features of OOP: Encapsulation, Data Abstraction, Inheritance, Polymorphism, Message Passing, Dynamic Binding; Merits (reusability, modularity) & Demerits (memory/learning overhead).",
+      "The Object Model (Booch): 4 major pillars (Abstraction, Encapsulation, Modularity, Hierarchy) + 3 minor (Typing, Concurrency, Persistence) — illustrate with ATM example.",
+      "Elements of OOP & I/O Processing: streams (`cin`, `cout`, `fstream` for file I/O), formatted input/output.",
+      "Data Types & Type Conversion: Implicit (widening promotion) vs. Explicit casting (`static_cast`, C-style cast), basic-to-class and class-to-basic conversions.",
+      "Control Statements, Loops & Arrays: `if-else`, `switch`, `for/while/do-while`, 1D/2D arrays. Sets up [[Encapsulation, Classes & Objects]]."
+    ],
+    q:"Contrast Procedural Programming with OOP, explain the Object Model with an ATM example, and discuss type conversion, loops, and arrays. (RGPV Dec 2023, Dec 2024, Dec 2025)"
+  },
+  { c:"305", u:2, t:"Encapsulation, Classes & Objects",
+    tags:["State/Behavior/Identity","Access Modifiers","Static Members","Constructors/Destructors"],
+    pts:[
+      "Concept of Objects: State (attribute values), Behavior (methods/services), and Identity (unique existence/memory address).",
+      "Classes & Candidate Identification: blueprint for objects; identifying classes from problem nouns (e.g., `Student`, `Rectangle`, `Account`) and services from verbs.",
+      "Encapsulation vs. Data Abstraction: Encapsulation wraps data + methods into a single unit with access control; Abstraction hides internal complexity and exposes only essential interfaces.",
+      "Access Modifiers: `private` (class-only), `protected` (class + derived classes), `public` (accessible everywhere).",
+      "Static Members & Message Passing: `static` data/functions belong to the class (shared across all instances, zero `this` pointer); objects collaborate via message passing (`obj.method(args)`).",
+      "Object Life Cycle — Constructors & Destructors: Default, Parameterized, Copy constructors (same name as class, no return type) and `~Destructor()` (auto-invoked on scope exit to free resources)."
+    ],
+    q:"Write a C++ class demonstrating encapsulation (Student/Rectangle), and explain access modifiers, static members, and constructors/destructors. (RGPV Dec 2023, Dec 2024, Dec 2025)"
+  },
+  { c:"305", u:3, t:"Relationships, Inheritance & Interfaces",
+    tags:["Inheritance Types","Diamond Ambiguity","Association/Aggregation","Abstract & Interface"],
+    pts:[
+      "Inheritance ('is-a' relationship): code reuse & hierarchy; 5 types — Single, Multilevel, Multiple, Hierarchical, Hybrid.",
+      "Multiple Inheritance Ambiguity (Diamond Problem): `Person → Student & Employee → WorkingStudent` duplicates base subobject; solved in C++ using `virtual` base classes.",
+      "Association vs. Aggregation vs. Composition: Association (general 'uses-a' link), Aggregation (weak 'has-a', child survives parent, e.g., Department–Teacher), Composition (strong 'part-of', child dies with parent, e.g., House–Room).",
+      "Generalization vs. Specialization: bottom-up abstraction of shared traits vs. top-down refinement into subclasses.",
+      "Abstract Classes: contains at least one pure virtual function (`virtual void draw() = 0;`), cannot be instantiated, may hold state & concrete methods.",
+      "Interfaces: pure behavioral contract (100% pure virtual methods in C++, no data state) enabling decoupled [[Polymorphism, Virtual & Friend Functions]]."
+    ],
+    q:"Compare Association, Aggregation, and Composition; solve Multiple Inheritance ambiguity in C++; and contrast Abstract Classes vs. Interfaces. (RGPV Nov 2022, Dec 2024, Dec 2025)"
+  },
+  { c:"305", u:4, t:"Polymorphism, Virtual & Friend Functions",
+    tags:["Compile vs Run-Time","Overloading/Overriding","Virtual & V-Table","Friend Functions"],
+    pts:[
+      "Compile-Time (Static) Polymorphism: resolved at compilation via Function Overloading (same name, different parameter list) and Operator Overloading (e.g., `Distance` class overloading `+` and `-`).",
+      "Run-Time (Dynamic) Polymorphism: resolved at execution via Method Overriding using base-class pointers/references + `virtual` functions (vptr → vtable lookup).",
+      "Virtual vs. Pure Virtual Functions: Virtual has a base implementation and may be overridden; Pure Virtual (`= 0`) forces every concrete subclass to override it.",
+      "Function Overloading vs. Overriding: Overloading happens within the same scope with different signatures; Overriding happens across base/derived classes with identical signatures.",
+      "Friend Functions & Friend Classes: non-member functions granted controlled access to `private`/`protected` members (useful for binary operator overloading across two classes); breaks strict encapsulation if overused.",
+      "Static Functions: invoked via `ClassName::fn()`, can access only static data members. Connects to [[Relationships, Inheritance & Interfaces]]."
+    ],
+    q:"Contrast static vs. dynamic polymorphism, explain virtual vs. pure virtual functions, and write a C++ program for function/operator overloading. (RGPV Nov 2022, Jun 2023, Dec 2023, Dec 2024)"
+  },
+  { c:"305", u:5, t:"OOP Collections, Exceptions & Case Studies",
+    tags:["Strings","try/throw/catch","Multithreading","STL Collections","ATM & Library"],
+    pts:[
+      "String Handling in OOP: immutable/mutable string objects (`std::string` / Java `String`), length, concatenation, substring, comparison, safe bounds vs. C-style char arrays.",
+      "Exception Handling: structured runtime error recovery via `try` (monitored block), `throw` (raise anomaly, e.g., divide-by-zero `z/(x−y)`), and `catch` (typed handler + `catch(...)` fallback).",
+      "Multithreading Concepts: concurrent execution paths sharing one process memory space; benefits (responsiveness, CPU utilization) & synchronization/race-condition care.",
+      "Data Collections (STL / Frameworks): generic containers (`vector`, `list`, `map`, `set`, `queue`) + iterators + algorithms for clean, reusable data storage.",
+      "Case Study 1 — ATM System: classes (`ATM`, `BankAccount`, `Card`, `Transaction`), encapsulation of PIN/balance, inheritance (`SavingsAccount`/`CurrentAccount`), exceptions (`InsufficientFunds`).",
+      "Case Study 2 — Library / Hospital Management: classes (`Book`, `Member`, `Loan`, `Librarian`), aggregation/composition, STL collections for catalog search, exception handling for overdue/missing items."
+    ],
+    q:"Explain exception handling with a division-by-zero program, discuss multithreading & data collections, and design an ATM or Library Management System case study. (RGPV Jun 2023, Dec 2024, Dec 2025)"
+  }
+];
+
+// VERIFIED PAST 5 YEARS RGPV PYQs (2022–2025 ARCHIVE; ZERO FABRICATED SESSIONS)
+const PYQ_DATA = [
+  // AL-301
+  { id:"p301-1", c:"301", u:1, yr:"Nov 2022", m:"7M", q:"Explain the role of Unity, Brevity, and Clarity in various forms of communication." },
+  { id:"p301-2", c:"301", u:1, yr:"Nov 2022", m:"7M", q:"What is the process and scope of communication? Explain with a neat diagram." },
+  { id:"p301-3", c:"301", u:2, yr:"Nov 2022", m:"7M", q:"Explain the barriers of communication in detail." },
+  { id:"p301-4", c:"301", u:2, yr:"Nov 2022", m:"7M", q:"Briefly describe Interpersonal Communication and its workplace significance." },
+  { id:"p301-5", c:"301", u:2, yr:"RGPV IMP", m:"7M", q:"Explain the classification of Non-Verbal Communication (Kinesics, Proxemics, Paralanguage, Chronemics)." },
+  { id:"p301-6", c:"301", u:2, yr:"RGPV IMP", m:"7M", q:"Write short notes on: (a) Persuasion, (b) Negotiation." },
+  { id:"p301-7", c:"301", u:3, yr:"Nov 2022", m:"14M", q:"What are the traits of technical writing? Explain the principles of business writing (7 C's)." },
+  { id:"p301-8", c:"301", u:3, yr:"Nov 2022", m:"7M", q:"Explain the format and structure of a Technical Report." },
+  { id:"p301-9", c:"301", u:3, yr:"RGPV IMP", m:"7M", q:"Draft a memo to the customer relations officer for not attending to a customer complaint." },
+  { id:"p301-10", c:"301", u:4, yr:"Nov 2022", m:"7M", q:"What is an Interview? Write the do's and don'ts of an interview." },
+  { id:"p301-11", c:"301", u:4, yr:"Nov 2022", m:"7M", q:"Discuss style and argumentative skills in Group Discussion (GD)." },
+  { id:"p301-12", c:"301", u:4, yr:"Nov 2022", m:"14M", q:"Write a letter of application along with your resume for the post of Software Engineer at TCS, Mumbai." },
+  { id:"p301-13", c:"301", u:5, yr:"Nov 2022", m:"7M", q:"What is the difference between General and Technical vocabulary?" },
+  { id:"p301-14", c:"301", u:5, yr:"Nov 2022", m:"7M", q:"What are the common errors in speaking and writing? Explain with examples." },
+  { id:"p301-15", c:"301", u:5, yr:"RGPV IMP", m:"7M", q:"Explain rising tone and falling tone in detail, and define Syllable with two examples." },
+
+  // AL-302
+  { id:"p302-1", c:"302", u:1, yr:"Dec 2023", m:"7M", q:"Define discrete random variable and independence. Show that E(X₁+X₂+…+Xₙ) = E(X₁)+E(X₂)+…+E(Xₙ)." },
+  { id:"p302-2", c:"302", u:1, yr:"Dec 2023", m:"7M", q:"Define expectation of random variables and show that V(aX+b) = a²V(X)." },
+  { id:"p302-3", c:"302", u:1, yr:"Dec 2023", m:"7M", q:"State Chebyshev's inequality. Show that Binomial distribution reduces to Poisson when n→∞, p→0, np=m." },
+  { id:"p302-4", c:"302", u:1, yr:"Jan 2023", m:"7M", q:"Define Binomial distribution, derive its MGF, and hence obtain its mean and variance." },
+  { id:"p302-5", c:"302", u:2, yr:"Nov 2022", m:"7M", q:"A continuous RV X has PDF f(x)=K(1−x²) for 0<x<1 (0 otherwise). Find (i) K, (ii) Mean, (iii) Variance." },
+  { id:"p302-6", c:"302", u:2, yr:"Dec 2023", m:"7M", q:"Define Exponential distribution with parameter θ and obtain its mean, variance, and MGF." },
+  { id:"p302-7", c:"302", u:2, yr:"Jan 2023", m:"7M", q:"Define Gamma distribution with parameter 2 and obtain its mean, variance, and characteristic function." },
+  { id:"p302-8", c:"302", u:3, yr:"Dec 2023", m:"7M", q:"Describe Bivariate distribution and write down the PDF of Bivariate Normal distribution." },
+  { id:"p302-9", c:"302", u:3, yr:"Nov 2022", m:"7M", q:"State Bayes' theorem. Doctor A diagnoses disease X correctly 60% of the time; death chance is 40% after correct diagnosis and 70% after wrong diagnosis. If a patient died, find probability of correct diagnosis." },
+  { id:"p302-10", c:"302", u:4, yr:"Dec 2023", m:"7M", q:"What are measures of central tendency (merits/demerits)? Calculate mean and SD for: 5, 10, 20, 25, 40, 42, 45, 48, 70, 80." },
+  { id:"p302-11", c:"302", u:4, yr:"Jan 2023", m:"7M", q:"What is measure of kurtosis? Obtain β₁ and β₂ for f(x) = y₀x(2−x), 0 ≤ x ≤ 2." },
+  { id:"p302-12", c:"302", u:4, yr:"Nov 2022", m:"7M", q:"If X ~ N(30, 5²), find (i) P(26 ≤ X ≤ 40) and (ii) P(X ≥ 45)." },
+  { id:"p302-13", c:"302", u:5, yr:"Dec 2023", m:"7M", q:"By the method of least squares, fit a second-degree parabola y = a + bx + cx² to given data. (Also Nov 2022)" },
+  { id:"p302-14", c:"302", u:5, yr:"Nov 2022", m:"7M", q:"A random sample of 49 tyres has mean life 15200 km from a population with μ=15150 km, σ=1200 km. Test significance at 5% L.O.S." },
+  { id:"p302-15", c:"302", u:6, yr:"Nov 2022", m:"7M", q:"A sample of 26 bulbs gives mean 900 hrs (SD 20 hrs) vs claimed μ=1000 hrs. Test at 5% L.O.S. (t-test)." },
+  { id:"p302-16", c:"302", u:6, yr:"Jan 2023", m:"7M", q:"Out of 8000 graduates, 800 are females; out of 1600 employed graduates, 120 are females. Use χ² test (critical 3.841, df=1) to check sex bias." },
+
+  // AL-303
+  { id:"p303-1", c:"303", u:1, yr:"Dec 2025", m:"7M", q:"Define Abstract Data Types (ADT). Explain operations on data structures and criteria for cost estimation." },
+  { id:"p303-2", c:"303", u:1, yr:"Dec 2025", m:"7M", q:"Describe memory representation of a Singly Linked List and write an algorithm to insert a node at a specific position." },
+  { id:"p303-3", c:"303", u:1, yr:"Dec 2024", m:"7M", q:"Compare and contrast Arrays and Linked Lists as ADTs; discuss Static vs. Dynamic arrays." },
+  { id:"p303-4", c:"303", u:2, yr:"Dec 2025", m:"7M", q:"Explain the algorithm to convert an Infix expression to Postfix notation using a stack." },
+  { id:"p303-5", c:"303", u:2, yr:"Dec 2023", m:"10M", q:"Transform infix A + (B + D)/E − F*(G + H/K) to postfix, and evaluate postfix ABC*D/+ for A=2, B=3, C=4, D=6." },
+  { id:"p303-6", c:"303", u:2, yr:"Dec 2024", m:"7M", q:"Explain insertion and deletion on a Circular Queue with algorithms; also explain Deque operations." },
+  { id:"p303-7", c:"303", u:2, yr:"Dec 2023", m:"7M", q:"Explain the Tower of Hanoi problem with example, recursion tree, and diagram." },
+  { id:"p303-8", c:"303", u:3, yr:"Dec 2025", m:"7M", q:"What are AVL Trees? Explain the four rotations (LL, RR, LR, RL) used to balance an AVL tree." },
+  { id:"p303-9", c:"303", u:3, yr:"Dec 2023", m:"7M", q:"Insert keys 16, 23, 9, 163, 64, 29, 73, 83, 90, 96 into an AVL Tree step-by-step." },
+  { id:"p303-10", c:"303", u:3, yr:"Dec 2024", m:"7M", q:"Create a BST for 45, 26, 10, 60, 70, 30, 40, then delete 10, 60, and 45 showing each stage." },
+  { id:"p303-11", c:"303", u:3, yr:"Dec 2023", m:"7M", q:"Reconstruct the binary tree from In-order E A C K F H D B G and Pre-order F A E K C D H G B." },
+  { id:"p303-12", c:"303", u:4, yr:"Dec 2025", m:"7M", q:"Explain Adjacency Matrix & Adjacency List representations, and describe DFS and BFS graph traversals." },
+  { id:"p303-13", c:"303", u:4, yr:"Dec 2025", m:"7M", q:"What is a Minimum Spanning Tree (MST)? Explain Kruskal's or Prim's algorithm (also Dec 2024 & Dec 2023)." },
+  { id:"p303-14", c:"303", u:5, yr:"Dec 2024", m:"7M", q:"Sort using Quick Sort: 55, 72, 12, 45, 88, 38, 27, 33, 91, 80. (Also Dec 2025 & Dec 2023)." },
+  { id:"p303-15", c:"303", u:5, yr:"Dec 2024", m:"7M", q:"Apply Binary Search to find 36 in 21, 12, 36, 32, 38, 23, 56, 83, 92, 5, 10, 15 (sort first!)." },
+  { id:"p303-16", c:"303", u:5, yr:"Dec 2023", m:"14M", q:"Hash keys {2341, 4234, 2839, 430, 22, 397, 3920} into table size 7 (h(x)=x mod 7) via: (i) Chaining, (ii) Linear Probing, (iii) Double Hashing." },
+
+  // AL-304
+  { id:"p304-1", c:"304", u:1, yr:"Nov 2022", m:"7M", q:"What do you understand by 'Intelligence'? List and explain goals & contribution of AI in modern technology." },
+  { id:"p304-2", c:"304", u:1, yr:"Nov 2022", m:"7M", q:"Write Heuristic search algorithm and explain it with a suitable example." },
+  { id:"p304-3", c:"304", u:1, yr:"Nov 2022", m:"7M", q:"Explain the A* algorithm in detail (including f(n)=g(n)+h(n) and admissibility)." },
+  { id:"p304-4", c:"304", u:1, yr:"Jun 2023", m:"7M", q:"Explain the Best-First Search algorithm in detail; also explain causes of uncertainty in AI." },
+  { id:"p304-5", c:"304", u:2, yr:"Nov 2022", m:"7M", q:"Explain Resolution in predicate logic along with Refutation and Deduction." },
+  { id:"p304-6", c:"304", u:2, yr:"Jun 2023", m:"7M", q:"Explain how Predicate Logic helps in knowledge representation and discuss problems in KR." },
+  { id:"p304-7", c:"304", u:2, yr:"Jun 2023", m:"7M", q:"Explain Refutation in AI with an example." },
+  { id:"p304-8", c:"304", u:3, yr:"Nov 2022", m:"7M", q:"Explain Bayes' Theorem and its applications in probabilistic reasoning. (Repeated Jun 2023)" },
+  { id:"p304-9", c:"304", u:3, yr:"Nov 2022", m:"7M", q:"Explain Forward and Backward Chaining / Reasoning. (Repeated Jun 2023)" },
+  { id:"p304-10", c:"304", u:3, yr:"Nov 2022", m:"7M", q:"Explain: (i) Frames, (ii) Scripts, (iii) Conceptual Dependency, and Semantic Networks." },
+  { id:"p304-11", c:"304", u:4, yr:"Nov 2022", m:"7M", q:"Explain Alpha-Beta cut-off in game playing techniques; discuss Mini-Max algorithm steps. (Repeated Jun 2023)" },
+  { id:"p304-12", c:"304", u:4, yr:"Nov 2022", m:"7M", q:"Write about Natural Language Processing (NLP) and explain its applications to design Expert Systems. (Repeated Jun 2023)" },
+  { id:"p304-13", c:"304", u:5, yr:"Nov 2022", m:"7M", q:"What is an Expert System? Write about its characteristics, components, and capabilities. (Repeated Jun 2023)" },
+  { id:"p304-14", c:"304", u:5, yr:"Jun 2023", m:"7M", q:"Discuss the usage of Backward Chaining in an Inference Engine and explain the benefits of Expert Systems." },
+
+  // AL-305
+  { id:"p305-1", c:"305", u:1, yr:"Dec 2025", m:"7M", q:"Contrast Procedural Programming with Object-Oriented Programming; explain features, merits, and demerits." },
+  { id:"p305-2", c:"305", u:1, yr:"Dec 2025", m:"7M", q:"Explain the Object Model and basic elements of OOP using an ATM example." },
+  { id:"p305-3", c:"305", u:1, yr:"Dec 2025", m:"7M", q:"Discuss control statements, loops, and arrays in OOP languages." },
+  { id:"p305-4", c:"305", u:2, yr:"Dec 2025", m:"7M", q:"Write a C++ program demonstrating encapsulation using a Student class (roll no., name, marks)." },
+  { id:"p305-5", c:"305", u:2, yr:"Dec 2025", m:"7M", q:"Discuss access modifiers, static members, and object life cycle (constructors & destructors)." },
+  { id:"p305-6", c:"305", u:2, yr:"Dec 2024", m:"7M", q:"Implement a Rectangle class (length, width) with area and perimeter methods and a sample driver." },
+  { id:"p305-7", c:"305", u:3, yr:"Dec 2025", m:"14M", q:"Explain Interfaces and Abstract Classes and discuss their role in object-oriented software design." },
+  { id:"p305-8", c:"305", u:3, yr:"Dec 2024", m:"7M", q:"Compare Association, Aggregation, and Composition with real-world examples." },
+  { id:"p305-9", c:"305", u:3, yr:"Nov 2022", m:"7M", q:"Explain ambiguity in Multiple Inheritance and write a C++ program (Person → Student/Employee → derived)." },
+  { id:"p305-10", c:"305", u:4, yr:"Dec 2024", m:"7M", q:"Contrast Static (compile-time) vs. Dynamic (run-time) Polymorphism with C++ examples." },
+  { id:"p305-11", c:"305", u:4, yr:"Dec 2023", m:"14M", q:"Differentiate: (a) Virtual vs Pure Virtual, (b) Generalization vs Specialization, (c) Encapsulation vs Inheritance, (d) Overloading vs Overriding." },
+  { id:"p305-12", c:"305", u:4, yr:"Nov 2022", m:"7M", q:"Explain Operator Overloading; design a Distance class (m, cm, mm) overloading + and −." },
+  { id:"p305-13", c:"305", u:5, yr:"Jun 2023", m:"7M", q:"Define Exception; write a C++ program evaluating R = z / (x − y) throwing an exception on division by zero." },
+  { id:"p305-14", c:"305", u:5, yr:"Dec 2024", m:"7M", q:"Explain Library Management System architecture and use of strings, exceptions, and collections. (Also Dec 2025 ATM/Library)." }
+];
+
+// 3 FULL 70-MARK ASSUMPTION PAPERS PER SUBJECT (15 PAPERS × 8 QUESTIONS = 120 RGPV-BLUEPRINT QUESTIONS)
+const ASSUMPTION_PAPERS = {
+  "301": [
+    { name:"Paper 1 — High-Probability Core (85%+ Repeat Likelihood)", tag:"Blueprint: 8 Qs · Attempt any 5 · 14M each",
+      qs:[
+        { n:1, u:"U1", freq:"Very High", a:"Explain the process and scope of Technical Communication with a neat feedback-loop diagram. (7M)", b:"Discuss the role of Unity, Brevity, and Clarity in technical writing with suitable examples. (7M)", hint:"Draw Sender→Encode→Channel→Decode→Feedback; give before/after examples for Unity, Brevity, Clarity." },
+        { n:2, u:"U2", freq:"Very High", a:"Classify Non-Verbal Communication (Kinesics, Proxemics, Paralanguage, Chronemics, Haptics). (7M)", b:"Explain major barriers to communication and suggest practical strategies to overcome them. (7M)", hint:"Group barriers into Physical, Semantic, Psychological, Cultural, and Organizational." },
+        { n:3, u:"U2", freq:"High", a:"What is Interpersonal Communication? Explain active listening and delivering bad news effectively. (7M)", b:"Write short notes on Persuasion and Negotiation skills in a globalized workplace. (7M)", hint:"Use the 4-step bad-news buffer method and win-win negotiation principles." },
+        { n:4, u:"U3", freq:"Very High", a:"Differentiate between General and Technical writing; explain the traits of technical writing. (7M)", b:"Explain the 7 C's of Business Writing with crisp workplace illustrations. (7M)", hint:"List all 7 C's cleanly: Completeness, Conciseness, Consideration, Concreteness, Clarity, Courtesy, Correctness." },
+        { n:5, u:"U3", freq:"Very High", a:"Explain the characteristics, format, and complete structure of a formal Technical Report. (7M)", b:"Differentiate between a Memo and a Business Letter; draft a memo regarding delayed lab maintenance. (7M)", hint:"Show exact To/From/Date/Subject memo header block and all front/body/back matter of a report." },
+        { n:6, u:"U4", freq:"Very High", a:"Write a job application letter along with an effective resume for the post of AI/ML Engineer at a reputed firm. (14M)", b:"", hint:"Include proper cover letter format + structured 1-page resume (Objective, Education, Skills, Projects, Declaration)." },
+        { n:7, u:"U4", freq:"High", a:"Discuss the objective, style, and argumentative skills required to excel in a Group Discussion (GD). (7M)", b:"Explain types of job interviews and key techniques for handling turbulence during an interview. (7M)", hint:"Cover STAR method, stress interviews, and constructive disagreement in GD." },
+        { n:8, u:"U5", freq:"Very High", a:"Explain Rising Tone and Falling Tone in English intonation with 4 examples each. (7M)", b:"Write short notes on any two: (i) Syllables & Vowel/Consonant sounds, (ii) Common errors in writing, (iii) Professional personality attributes. (7M)", hint:"Mark ↗ for yes/no questions and ↘ for statements/WH-questions; break example words into syllables." }
+      ]
+    },
+    { name:"Paper 2 — Applied Writing, Speaking & Presentations", tag:"Applied Format & Drafting Heavy",
+      qs:[
+        { n:1, u:"U1", freq:"High", a:"Discuss the relevance and importance of technical communication in a globalized engineering world. (7M)", b:"Explain formal and informal forms of organizational communication with merits and demerits. (7M)", hint:"Compare upward, downward, horizontal, diagonal, and grapevine channels." },
+        { n:2, u:"U2", freq:"High", a:"How does culture influence global workplace communication? Explain high-context vs. low-context cultures. (7M)", b:"Explain Kinesics and Paralanguage and their impact during face-to-face technical meetings. (7M)", hint:"Contrast body posture/eye contact (kinesics) vs. pitch/pace/volume (paralanguage)." },
+        { n:3, u:"U3", freq:"High", a:"Explain the structure and key sections of an academic Research Paper (IMRaD format). (7M)", b:"Describe different types of technical reports (Feasibility, Progress, Periodic, Investigation). (7M)", hint:"Explain Abstract, Literature Review, Methodology, Results, Discussion, References." },
+        { n:4, u:"U3", freq:"High", a:"What is audience awareness in speaking? Explain techniques to combat nervousness during public speaking. (7M)", b:"Compare 'Speaking to One' vs. 'Speaking to One Thousand' with delivery adjustments. (7M)", hint:"Mention rehearsal, diaphragmatic breathing, pacing, vocal projection, and visual anchors." },
+        { n:5, u:"U4", freq:"Very High", a:"Explain the do's and don'ts of a Job Interview covering dress, decorum, and non-verbal cues. (7M)", b:"How should a candidate perform self-assessment before preparing for campus placements? (7M)", hint:"Structure with Pre-Interview, During-Interview, and Post-Interview checklists." },
+        { n:6, u:"U4", freq:"High", a:"Explain key elements of an effective Individual Technical Presentation (content, visual aids, body language). (7M)", b:"Draft a complaint letter to a hardware vendor regarding defective lab workstations received. (7M)", hint:"Use full block business letter layout with order reference and requested resolution." },
+        { n:7, u:"U5", freq:"High", a:"Differentiate between General Vocabulary and Technical Vocabulary with 6 paired examples. (7M)", b:"Identify and correct 7 common grammatical errors in technical writing (subject-verb, modifiers, redundancy). (7M)", hint:"Show Incorrect → Correct pairs with the grammar rule named beside each." },
+        { n:8, u:"U5", freq:"High", a:"Explain Pronunciation Etiquette, syllable stress, and flow in speaking with a purpose. (7M)", b:"Discuss how speech habits shape professional personality attributes in engineering leaders. (7M)", hint:"Cover articulation, pausing, tone control, empathy, and ethical accountability." }
+      ]
+    },
+    { name:"Paper 3 — Comprehensive & Edge-Case Revision", tag:"Mixed Short Notes & Traps",
+      qs:[
+        { n:1, u:"U1", freq:"High", a:"Why is feedback considered the most critical link in the communication cycle? Illustrate with noise. (7M)", b:"Explain how clarity and brevity prevent engineering failures in technical manuals. (7M)", hint:"Contrast ambiguous instructions vs. concise numbered imperative steps." },
+        { n:2, u:"U2", freq:"High", a:"Explain psychological and semantic barriers with real classroom/workplace examples. (7M)", b:"What is active listening? List barriers to effective listening and ways to improve it. (7M)", hint:"Distinguish hearing (passive) from listening (active cognitive engagement)." },
+        { n:3, u:"U3", freq:"High", a:"Draft a technical memo to your HOD proposing a 2-day workshop on Generative AI for 3rd-sem students. (7M)", b:"Explain the style of technical writing: objectivity, impersonal tone, and active vs. passive voice. (7M)", hint:"Include purpose, proposed dates, budget summary, and expected outcomes." },
+        { n:4, u:"U3", freq:"Medium", a:"Explain the role of Mock Presentations in improving voice modulation and audience engagement. (7M)", b:"Write a short technical progress report for a semester mini-project. (7M)", hint:"Include Work Completed, Work in Progress, Blockers, and Next Milestone." },
+        { n:5, u:"U4", freq:"High", a:"Compare Panel Interview, Stress Interview, and Technical Interview with handling strategies. (7M)", b:"What are the evaluation parameters of a Group Discussion? How do you summarize a chaotic GD? (7M)", hint:"Cover Content, Communication, Team Dynamics, Leadership, and neutral synthesis." },
+        { n:6, u:"U5", freq:"High", a:"Explain Vowel sounds and Consonant sounds in English phonetics with examples. (7M)", b:"Define Syllable; classify mono-, di-, and poly-syllabic words with 3 examples each. (7M)", hint:"Distinguish pure vowels (monophthongs) from glides (diphthongs)." },
+        { n:7, u:"U5", freq:"Medium", a:"Explain advanced grammar tools: parallel structure, conditional clauses, and cohesive linkers. (7M)", b:"How do rising and falling tones change the implied meaning of identical sentences? (7M)", hint:"Example: 'You finished the code.' (↘ statement) vs. 'You finished the code?' (↗ surprise/question)." },
+        { n:8, u:"All", freq:"Very High", a:"Write short notes on any two: (i) Proxemics & Chronemics, (ii) Executive Summary vs. Abstract, (iii) Handling bad news, (iv) Resume vs. CV. (14M)", b:"", hint:"Give crisp definitions, bullet points, and 1 concrete example per short note." }
+      ]
+    }
+  ],
+
+  "302": [
+    { name:"Paper 1 — High-Probability Core (85%+ Repeat Likelihood)", tag:"Blueprint: 8 Qs · Attempt any 5 · 14M each",
+      qs:[
+        { n:1, u:"U1", freq:"Very High", a:"State Chebyshev's inequality. Show that E(X₁+…+Xₙ) = E(X₁)+…+E(Xₙ) and Var(aX+b) = a²Var(X). (7M)", b:"Show that Poisson distribution is a limiting case of Binomial distribution when n→∞, p→0, np=λ. (7M)", hint:"Use p=λ/n, expand C(n,r)/nʳ → 1/r!, and (1−λ/n)ⁿ → e⁻λ." },
+        { n:2, u:"U2", freq:"Very High", a:"A continuous RV has PDF f(x)=K(1−x²) for 0<x<1. Find K, Mean, and Variance. (7M)", b:"Define Exponential distribution with parameter λ and derive its Mean, Variance, and MGF. (7M)", hint:"Integrate ∫₀¹ K(1−x²)dx = 1 ⇒ K = 3/2; MGF = λ/(λ−t)." },
+        { n:3, u:"U3", freq:"Very High", a:"State Bayes' theorem. Doctor A diagnoses disease X correctly 60% of the time; death chance is 40% (correct) vs. 70% (wrong). A patient died; find P(correct diagnosis). (7M)", b:"Define Bivariate distribution and write the PDF and properties of Bivariate Normal distribution. (7M)", hint:"P(C|D) = (0.6×0.4) / (0.6×0.4 + 0.4×0.7) = 0.24 / 0.52 = 6/13 ≈ 0.4615." },
+        { n:4, u:"U4", freq:"Very High", a:"Define Binomial distribution, derive its MGF, and obtain its Mean and Variance. (7M)", b:"If X ~ N(30, 5²), find (i) P(26 ≤ X ≤ 40) and (ii) P(X ≥ 45). (7M)", hint:"Convert to Z = (X−30)/5 ⇒ P(−0.8 ≤ Z ≤ 2.0) and P(Z ≥ 3.0)." },
+        { n:5, u:"U4", freq:"High", a:"Define Skewness and Kurtosis; find β₁ and β₂ for f(x) = y₀x(2−x), 0 ≤ x ≤ 2. (7M)", b:"Explain Karl Pearson's Correlation Coefficient and Spearman's Rank Correlation with formulas. (7M)", hint:"By symmetry around x=1, μ₃ = 0 ⇒ β₁ = 0; compute μ₂ and μ₄ for β₂." },
+        { n:6, u:"U5", freq:"Very High", a:"Fit a second-degree parabola y = a + bx + cx² by method of least squares to x=[0,1,2,3,4], y=[1,1.8,1.3,2.5,6.3]. (7M)", b:"A sample of 49 tyres has mean 15200 km from a population (μ=15150, σ=1200). Test at 5% L.O.S. (7M)", hint:"Set up 3 normal equations; for Z-test: z = (15200−15150)/(1200/7) = 0.29 < 1.96 ⇒ accept H₀." },
+        { n:7, u:"U6", freq:"Very High", a:"A sample of 26 bulbs gives mean 900 hrs (SD 20 hrs) vs claimed 1000 hrs. Test at 5% L.O.S. (7M)", b:"In two samples (n₁=10, Σ(x−x̄)²=120; n₂=12, Σ(y−ȳ)²=314), test equality of variances at 5% L.O.S. (7M)", hint:"Use Bessel's s₁²=120/9=13.33, s₂²=314/11=28.55; F = 28.55/13.33 = 2.14." },
+        { n:8, u:"U6", freq:"Very High", a:"Out of 8000 graduates, 800 are females; out of 1600 employed, 120 are females. Use χ² test (3.841 at 5%, df=1) to test independence. (7M)", b:"Explain Chi-square test of goodness of fit and state the conditions for applying χ² test. (7M)", hint:"Build 2×2 table (Employed/Unemployed vs Male/Female), compute expected cells, Σ(O−E)²/E." }
+      ]
+    },
+    { name:"Paper 2 — Applied Numericals & Distribution Derivations", tag:"Calculation-Heavy Practice Paper",
+      qs:[
+        { n:1, u:"U1", freq:"High", a:"A manufacturer's condensers have 1% defectives packed in boxes of 100. Find P(3 or more faulty) using Poisson. (7M)", b:"Define Multinomial distribution and infinite sequences of Bernoulli trials with examples. (7M)", hint:"λ = np = 1; P(X ≥ 3) = 1 − e⁻¹(1 + 1 + 1/2) = 1 − 2.5e⁻¹ ≈ 0.0803." },
+        { n:2, u:"U2", freq:"High", a:"Define Gamma distribution with parameter 2 and derive its mean, variance, and characteristic function. (7M)", b:"If X has PDF f(x) = e⁻ˣ (x ≥ 0), find E(X), E(X²), and Var(X), and verify memoryless property. (7M)", hint:"Standard exponential λ=1 ⇒ E(X)=1, E(X²)=2, Var(X)=1." },
+        { n:3, u:"U3", freq:"High", a:"Given joint PDF f(x,y) = 8xy for 0 < x < y < 1, find marginal densities fₓ(x), fᵧ(y) and check independence. (7M)", b:"Explain distribution of sums (Z=X+Y) and quotients (Z=X/Y) of two continuous random variables. (7M)", hint:"Since domain 0<x<y<1 is triangular (coupled bounds), X and Y are NOT independent." },
+        { n:4, u:"U4", freq:"High", a:"Compute mean, variance, and standard deviation for: 5, 10, 20, 25, 40, 42, 45, 48, 70, 80. (7M)", b:"Derive both regression lines (y on x and x on y) and prove r = √(bᵧₓ · bₓᵧ). (7M)", hint:"Sign of r matches the common sign of bᵧₓ and bₓᵧ." },
+        { n:5, u:"U4", freq:"High", a:"Define Normal distribution and state 6 key properties of the normal probability curve. (7M)", b:"Calculate Spearman's Rank Correlation coefficient for 8 students ranked in Maths and AI. (7M)", hint:"Use R = 1 − 6Σd² / (n(n²−1))." },
+        { n:6, u:"U5", freq:"High", a:"Fit an exponential curve y = aeᵇˣ by least squares after linearizing with logarithms. (7M)", b:"Explain large sample test for difference of proportions and difference of means with standard error formulas. (7M)", hint:"Let Y = ln(y), A = ln(a) ⇒ Y = A + bx; solve straight-line normal equations." },
+        { n:7, u:"U6", freq:"High", a:"Two independent small samples (n₁=8, n₂=10) are tested for difference of means. Derive pooled-variance t-statistic. (7M)", b:"State the t-test for significance of an observed sample correlation coefficient r. (7M)", hint:"t = r√(n−2) / √(1−r²) with df = n − 2." },
+        { n:8, u:"U5/U6", freq:"High", a:"Compare Z-test, t-test, F-test, and χ² test in a structured table (assumptions, df, use cases). (7M)", b:"A die is thrown 120 times with observed frequencies [15, 22, 18, 25, 20, 20]. Test fairness at 5% L.O.S. (7M)", hint:"Expected Eᵢ = 20 for each face; df = 5; χ² = Σ(Oᵢ−20)²/20 = 2.9 < 11.07 ⇒ fair." }
+      ]
+    },
+    { name:"Paper 3 — Comprehensive & Conceptual Traps", tag:"Theory + Proofs + Edge Cases",
+      qs:[
+        { n:1, u:"U1", freq:"High", a:"Define probability space, conditional probability, and pairwise vs. mutual independence with counterexample. (7M)", b:"Prove Chebyshev's inequality for a discrete random variable and apply it to bound P(|X−μ| ≥ 3σ). (7M)", hint:"For k=3, bound is ≤ 1/9 ≈ 11.1% regardless of distribution shape." },
+        { n:2, u:"U2", freq:"Medium", a:"Relate CDF F(x) to PDF f(x); show why P(X = c) = 0 for any continuous random variable. (7M)", b:"Show that the sum of n independent Exponential(λ) random variables follows Gamma(n, λ) using MGF. (7M)", hint:"MGF of sum = [λ/(λ−t)]ⁿ = MGF of Gamma(n, λ)." },
+        { n:3, u:"U3", freq:"High", a:"Derive conditional density f(y|x) for a Bivariate Normal distribution and state its conditional mean & variance. (7M)", b:"Three machines produce 50%, 30%, 20% of output with defect rates 3%, 4%, 5%. A defective item is picked; find P(Machine 2). (7M)", hint:"P(M2|D) = (0.3×0.04)/(0.5×0.03 + 0.3×0.04 + 0.2×0.05) = 0.012/0.037 ≈ 0.324." },
+        { n:4, u:"U4", freq:"Medium", a:"Compare Mean, Median, and Mode — when does Median outperform Mean? (7M)", b:"Derive Mean and Variance of Poisson distribution directly from its PMF and MGF. (7M)", hint:"Median is robust to extreme outliers/skewed distributions." },
+        { n:5, u:"U5", freq:"High", a:"Fit a straight line y = a + bx to 5 data points and compute the residual sum of squares. (7M)", b:"Describe large sample test for difference of standard deviations (SE = √(σ₁²/2n₁ + σ₂²/2n₂)). (7M)", hint:"Check that σ is estimated by s for large samples (n ≥ 30)." },
+        { n:6, u:"U6", freq:"High", a:"Explain Type I error (α), Type II error (β), Null vs. Alternative hypothesis, and One-tailed vs. Two-tailed tests. (7M)", b:"Explain paired t-test vs. independent two-sample t-test with an example scenario. (7M)", hint:"Paired t-test uses differences dᵢ = xᵢ − yᵢ with df = n − 1." },
+        { n:7, u:"U1/U4", freq:"Medium", a:"Explain Moment Generating Function (MGF) and its uniqueness property; find first 2 moments from MGF. (7M)", b:"Explain the 68-95-99.7 empirical rule for Normal distribution and compute percentage between μ−σ and μ+2σ. (7M)", hint:"Area = 0.3413 + 0.4772 = 81.85%." },
+        { n:8, u:"All", freq:"Very High", a:"Write short notes on any two: (i) Memoryless property of Exponential, (ii) Degrees of freedom, (iii) Rank correlation with ties, (iv) Method of Least Squares. (14M)", b:"", hint:"Include the exact formula and one crisp numerical/conceptual example for each." }
+      ]
+    }
+  ],
+
+  "303": [
+    { name:"Paper 1 — High-Probability Core (85%+ Repeat Likelihood)", tag:"Blueprint: 8 Qs · Attempt any 5 · 14M each",
+      qs:[
+        { n:1, u:"U1", freq:"Very High", a:"Explain the classification of Data Structures and define Abstract Data Types (ADT) with cost estimation criteria. (7M)", b:"Describe memory representation of a Singly Linked List and write an algorithm to insert a node at position k. (7M)", hint:"Draw Primitive/Non-Primitive/Linear/Non-Linear tree + pointer-relinking diagram for insertion." },
+        { n:2, u:"U2", freq:"Very High", a:"Convert Infix A + (B + D)/E − F*(G + H/K) to Postfix with full stack trace table. (7M)", b:"Explain Circular Queue insertion and deletion algorithms and why it solves linear queue overflow. (7M)", hint:"Show columns: Symbol | Stack | Postfix Output; use (rear+1)%MAX." },
+        { n:3, u:"U3", freq:"Very High", a:"What are AVL Trees? Insert 16, 23, 9, 163, 64, 29, 73, 83, 90, 96 step-by-step showing rotations (LL/RR/LR/RL). (7M)", b:"Define BST and write recursive algorithms for Inorder, Preorder, and Postorder traversals. (7M)", hint:"Label balance factors at every step where |BF| > 1." },
+        { n:4, u:"U3", freq:"High", a:"Reconstruct the Binary Tree from Inorder E A C K F H D B G and Preorder F A E K C D H G B. (7M)", b:"Define Height, Depth, Degree, Forest, and contrast B-Tree vs. B+ Tree. (7M)", hint:"First element of Preorder ('F') is root; split Inorder into left and right subtrees recursively." },
+        { n:5, u:"U4", freq:"Very High", a:"Explain Adjacency Matrix, Adjacency List, and Adjacency Multi-list representations of a graph. (7M)", b:"Write algorithms for DFS and BFS graph traversals and differentiate between them. (7M)", hint:"Compare Queue vs. Stack, space complexity, and shortest-path property." },
+        { n:6, u:"U4", freq:"Very High", a:"What is an MST? Explain Kruskal's and Prim's algorithms with a weighted graph example. (7M)", b:"Explain Dijkstra's shortest path algorithm with an example and state its limitation. (7M)", hint:"Mention Dijkstra fails on negative edge weights; show distance-relaxation table." },
+        { n:7, u:"U5", freq:"Very High", a:"Trace Quick Sort on 55, 72, 12, 45, 88, 38, 27, 33, 91, 80 and analyze its best/worst-case complexity. (7M)", b:"Apply Binary Search to find 36 in 21, 12, 36, 32, 38, 23, 56, 83, 92, 5, 10, 15. (7M)", hint:"CRITICAL TRAP: Sort the array first before tracing Binary Search (low, mid, high)." },
+        { n:8, u:"U5", freq:"Very High", a:"Hash keys {2341, 4234, 2839, 430, 22, 397, 3920} into table size 7 (h(x)=x mod 7) using Separate Chaining and Linear Probing. (7M)", b:"Write short notes on any two: (i) Circular Linked List, (ii) Heap Sort, (iii) Red-Black Tree, (iv) Applications of DS in OS/DBMS. (7M)", hint:"Compute k mod 7 carefully: 2341→3, 4234→6, 2839→4, 430→3 (collision!), etc." }
+      ]
+    },
+    { name:"Paper 2 — Algorithms, Dry-Run Traces & Coding", tag:"Numerical & Trace-Heavy Paper",
+      qs:[
+        { n:1, u:"U1", freq:"High", a:"Derive Row-Major and Column-Major address formulas for 2D & 3D arrays with a numerical example. (7M)", b:"Write an algorithm to add two polynomials represented using Singly Linked Lists. (7M)", hint:"Compare exponents p->exp vs q->exp; sum coefficients when equal." },
+        { n:2, u:"U2", freq:"High", a:"Write algorithms for Push & Pop on a Stack using Linked List, and reverse a stack using one extra stack. (7M)", b:"Evaluate Postfix expression 6 2 3 + − 3 8 2 / + * 2 ^ 3 + showing stack at each step. (7M)", hint:"Push operands; on operator pop op2 then op1, push (op1 op op2)." },
+        { n:3, u:"U2", freq:"High", a:"Explain Deque (Input-Restricted & Output-Restricted) with algorithms for InsertFront and DeleteRear. (7M)", b:"Explain Tower of Hanoi for n=3 disks with recursive trace and recurrence T(n) = 2ⁿ − 1. (7M)", hint:"Show all 7 moves for n=3: A→C, A→B, C→B, A→C, B→A, B→C, A→C." },
+        { n:4, u:"U3", freq:"High", a:"Build a BST for 45, 26, 10, 60, 70, 30, 40, then delete 10, 60, and 45 showing each stage. (7M)", b:"Construct an expression tree for (a + b*c) + ((d*e + f)*g) and write its traversals. (7M)", hint:"When deleting root 45 (two children), replace with inorder successor (60/70) or predecessor (40)." },
+        { n:5, u:"U3", freq:"High", a:"Build a Max-Heap from 30, 56, 78, 99, 12, 43, 10, 24, 85 and trace Heap Sort. (7M)", b:"Explain Threaded Binary Trees and compare AVL vs. Red-Black vs. B-Tree. (7M)", hint:"Show build-heap (heapify from n/2−1 down to 0) then extract-max swaps." },
+        { n:6, u:"U4", freq:"High", a:"Convert an Adjacency Matrix to an Adjacency List in C/pseudocode and compare space complexity. (7M)", b:"Compare Prim's, Kruskal's, and Dijkstra's algorithms (strategy, data structure, time complexity). (7M)", hint:"Highlight greedy choice + Union-Find vs. Min-Priority Queue." },
+        { n:7, u:"U5", freq:"High", a:"Trace Merge Sort on 30, 56, 78, 99, 12, 43, 10, 24, 85 and prove its O(n log n) complexity. (7M)", b:"Explain Shell Sort and Radix Sort with step-by-step examples. (7M)", hint:"Radix sort uses stable Counting Sort digit-by-digit from LSD to MSD." },
+        { n:8, u:"U5", freq:"High", a:"Explain Double Hashing and Quadratic Probing; how do they reduce primary clustering? (7M)", b:"Compare Bubble, Insertion, Selection, Merge, Quick, and Heap Sort in a complexity & stability table. (7M)", hint:"Include Best, Average, Worst time, Auxiliary Space, and Stability columns." }
+      ]
+    },
+    { name:"Paper 3 — Comprehensive & Case-Study Focus", tag:"Conceptual Depth + Short Notes",
+      qs:[
+        { n:1, u:"U1", freq:"High", a:"Compare Static Arrays, Dynamic Arrays, and Linked Lists across memory layout, cache locality, and ops. (7M)", b:"Write algorithms to insert and delete a node in a Doubly Linked List. (7M)", hint:"Update both prev and next pointers cleanly (4 pointer assignments on middle insert)." },
+        { n:2, u:"U2", freq:"Medium", a:"Explain Multiple Stacks in a single array and Queue Simulation with a real-world example. (7M)", b:"What is a Priority Queue? Compare array, linked list, and heap implementations. (7M)", hint:"Two stacks grow from opposite ends (top1=-1, top2=MAX) until top1+1 == top2." },
+        { n:3, u:"U3", freq:"Medium", a:"Explain single (LL/RR) and double (LR/RL) AVL rotation algorithms with pointer diagrams. (7M)", b:"Explain B* Tree and why B+ Trees dominate relational database indexing. (7M)", hint:"B+ Tree leaf-level linked list enables fast range queries." },
+        { n:4, u:"U4", freq:"High", a:"Trace BFS and DFS on a 6-vertex graph starting from vertex A and identify tree vs. back edges. (7M)", b:"List 5 real-world applications of Graphs (routing, social networks, dependency resolution, compilers). (7M)", hint:"Show Queue/Stack state and Visited array at each step." },
+        { n:5, u:"U5", freq:"High", a:"Prove best-case O(n) and worst-case O(n²) complexity of Insertion Sort with input examples. (7M)", b:"Compare Linear Search vs. Binary Search; write iterative and recursive Binary Search. (7M)", hint:"Already-sorted array = O(n); reverse-sorted array = O(n²)." },
+        { n:6, u:"U5", freq:"High", a:"Explain Load Factor, Rehashing, and properties of a good Hash Function. (7M)", b:"Case Study: Explain how Operating Systems and DBMS use Queues, Trees, Graphs, and Hash Tables. (7M)", hint:"OS: Ready Queue, Deadlock RAG; DBMS: B+ Tree index, Hash join." },
+        { n:7, u:"U1/U3", freq:"Medium", a:"Analyze worst-case time complexity of sequential and nested loops using Big-O notation. (7M)", b:"Explain conversion of a General Tree / Forest into a Binary Tree (Left-Child Right-Sibling). (7M)", hint:"Left pointer = first child, Right pointer = next sibling." },
+        { n:8, u:"All", freq:"Very High", a:"Write short notes on any two: (i) Garbage collection & memory representation, (ii) Sparse Matrix, (iii) Spanning Tree vs. Shortest Path, (iv) Indexing in DBMS. (14M)", b:"", hint:"Give clean diagrams and complexity notes for each chosen short note." }
+      ]
+    }
+  ],
+
+  "304": [
+    { name:"Paper 1 — High-Probability Core (85%+ Repeat Likelihood)", tag:"Blueprint: 8 Qs · Attempt any 5 · 14M each",
+      qs:[
+        { n:1, u:"U1", freq:"Very High", a:"What is Artificial Intelligence? Explain its goals, history, and contribution to modern technology. (7M)", b:"Define Production Systems, their 4 components, and characteristics with the Water Jug example. (7M)", hint:"Components: Global Database, Production Rules, Control Strategy, Rule Applier." },
+        { n:2, u:"U1", freq:"Very High", a:"Explain the A* search algorithm in detail (f=g+h) and discuss admissibility (under vs. overestimation). (7M)", b:"Explain Best-First Search and Hill Climbing (including Local Maxima, Plateau, and Ridge problems). (7M)", hint:"Underestimating h stays optimal (more nodes expanded); overestimating h may miss optimal path." },
+        { n:3, u:"U2", freq:"Very High", a:"Compare Propositional Logic and Predicate Logic (FOPL) with examples; explain problems in Knowledge Representation. (7M)", b:"Explain Resolution, Refutation, and Deduction in Predicate Logic with step-by-step CNF conversion. (7M)", hint:"Show all 4 KR problems + Resolution Refutation deriving the Empty Clause □." },
+        { n:4, u:"U2", freq:"High", a:"Differentiate between Monotonic and Non-Monotonic Reasoning with examples. (7M)", b:"Explain Unification and Theorem Proving in AI with a small logic proof. (7M)", hint:"Non-monotonic reasoning allows retracting conclusions when new conflicting facts arrive." },
+        { n:5, u:"U3", freq:"Very High", a:"State Bayes' Theorem and explain its role in probabilistic reasoning under uncertainty. (7M)", b:"Explain Semantic Networks, Frames, Scripts, and Conceptual Dependency with neat diagrams. (7M)", hint:"Draw a Restaurant Script or Vehicle→Car→Swift Semantic Net." },
+        { n:6, u:"U3", freq:"Very High", a:"Differentiate between Forward Reasoning and Backward Reasoning with suitable examples. (7M)", b:"Explain causes of uncertainty in AI and how schemas/frames handle default knowledge. (7M)", hint:"Forward = data-driven (facts → goal); Backward = goal-driven (goal → subgoals)." },
+        { n:7, u:"U4", freq:"Very High", a:"Explain the Minimax procedure and Alpha-Beta Pruning cut-offs with a complete game tree trace. (7M)", b:"What is Natural Language Processing (NLP)? Explain its 5 components and applications to Expert Systems. (7M)", hint:"Clearly mark α, β values and cross out pruned branches where α ≥ β." },
+        { n:8, u:"U5", freq:"Very High", a:"Draw and explain the architecture, components, and capabilities of an Expert System. (7M)", b:"Discuss characteristics, benefits, and limitations of Expert Systems (and backward chaining in Inference Engine). (7M)", hint:"Include KB, Inference Engine, Working Memory, Explanation Facility, Knowledge Acquisition, UI." }
+      ]
+    },
+    { name:"Paper 2 — Search Traces, Logic Proofs & Robotics Planning", tag:"Problem-Solving & Diagram Heavy",
+      qs:[
+        { n:1, u:"U1", freq:"High", a:"Explain the AO* algorithm for AND-OR problem reduction graphs with a worked example. (7M)", b:"Compare Uninformed (BFS/DFS) vs. Informed Heuristic Search (Best-First, A*, Hill Climbing). (7M)", hint:"Show how AO* updates solved status and propagates costs up AND arcs." },
+        { n:2, u:"U2", freq:"High", a:"Prove by Resolution Refutation: 'Marcus was a man; all men are mortal; prove Marcus is mortal.' (7M)", b:"Explain Knowledge-level representations and inferential vs. representational adequacy. (7M)", hint:"Convert ∀x(Man(x)→Mortal(x)) to ¬Man(x)∨Mortal(x), negate goal ¬Mortal(Marcus), derive □." },
+        { n:3, u:"U3", freq:"High", a:"Draw a Semantic Network for: Vehicle, Car, Wheels, Swift, Red, Owned-by-Rohan, and explain inheritance. (7M)", b:"Explain Partitioned Semantic Networks with an example ('Every dog has bitten a mailman'). (7M)", hint:"Use GS (General Statement) and Form spaces to scope quantifiers." },
+        { n:4, u:"U3", freq:"High", a:"Design a Frame structure for 'University Student' showing slots, facets, default values, and demons. (7M)", b:"Represent 'John gave Mary a book' using Conceptual Dependency (CD) primitives (ATRANS). (7M)", hint:"Include IF-NEEDED / IF-ADDED procedural attachments on frame slots." },
+        { n:5, u:"U4", freq:"High", a:"Explain the Block World Problem in robotics planning using STRIPS operators (STACK, UNSTACK, PICKUP, PUTDOWN). (7M)", b:"Explain Goal Stack Planning and the Sussman Anomaly in Block World. (7M)", hint:"List Preconditions, Delete List, and Add List for each operator." },
+        { n:6, u:"U4", freq:"High", a:"Trace Alpha-Beta pruning on leaf values [3, 5, 6, 9, 1, 2, 0, 7] (Root = MAX) and count pruned nodes. (7M)", b:"Explain Syntactic vs. Semantic vs. Pragmatic analysis in NLP with sentence examples. (7M)", hint:"Show how pruning reduces worst-case O(bᵈ) to O(b^(d/2)) under optimal move ordering." },
+        { n:7, u:"U5", freq:"High", a:"Explain Expert System Development Environment (ESDE) technology, shells, and knowledge acquisition stages. (7M)", b:"Design a Medical Diagnosis Expert System architecture showing Forward vs. Backward Chaining usage. (7M)", hint:"Backward chaining shines in diagnosis (testing candidate diseases against patient symptoms)." },
+        { n:8, u:"All", freq:"High", a:"Write short notes on any two: (i) Heuristic function design (8-puzzle), (ii) Scripts (Restaurant), (iii) Truth Maintenance Systems, (iv) Explanation Facility in ES. (14M)", b:"", hint:"Give Manhattan distance / misplaced tiles for 8-puzzle heuristic." }
+      ]
+    },
+    { name:"Paper 3 — Comprehensive & Conceptual Synthesis", tag:"Comparison & Edge-Case Focus",
+      qs:[
+        { n:1, u:"U1", freq:"High", a:"What is a Search Space? Explain State Space Representation for 8-Puzzle or Missionaries & Cannibals. (7M)", b:"Explain Steepest-Ascent Hill Climbing vs. Simple Hill Climbing and how Simulated Annealing escapes local optima. (7M)", hint:"Define Initial State, Goal State, Operators, and Path Cost." },
+        { n:2, u:"U2", freq:"Medium", a:"Explain Skolemization and Standardization of Variables in CNF conversion with examples. (7M)", b:"Compare Forward Chaining vs. Resolution Refutation for automated theorem proving. (7M)", hint:"Existential inside ∀ becomes a Skolem function f(x); standalone ∃ becomes a Skolem constant." },
+        { n:3, u:"U3", freq:"High", a:"Compare Frames vs. Semantic Networks vs. Scripts across structure, inheritance, and event handling. (7M)", b:"Solve a Bayesian diagnostic inference problem using prior probability and conditional likelihoods. (7M)", hint:"Highlight Frames (objects/defaults) vs. Scripts (stereotyped temporal sequences)." },
+        { n:4, u:"U4", freq:"High", a:"Why is plain Minimax impractical for Chess? How do Alpha-Beta cut-offs and evaluation functions help? (7M)", b:"Explain the concept of 'Understanding' in AI and how NLP interfaces improve Expert Systems. (7M)", hint:"Depth-limited search + heuristic evaluation function + alpha-beta cutoffs." },
+        { n:5, u:"U4", freq:"Medium", a:"Explain Components of a Planning System and contrast Linear vs. Non-Linear Planning. (7M)", b:"Explain Morphological and Discourse analysis in NLP with examples. (7M)", hint:"Morphology breaks words into stems/affixes; Discourse resolves pronouns across sentences." },
+        { n:6, u:"U5", freq:"High", a:"What are the requirements of a successful Expert System? Explain the roles of Domain Expert & Knowledge Engineer. (7M)", b:"Compare Rule-Based Expert Systems with Conventional Procedural Software. (7M)", hint:"ES separates Knowledge Base from Inference Engine; handles heuristics & explanations." },
+        { n:7, u:"U1/U5", freq:"Medium", a:"What is AI Inference? Explain deductive, inductive, and abductive inference. (7M)", b:"Explain why knowledge acquisition is the biggest bottleneck in Expert System development. (7M)", hint:"Experts rely on tacit intuition that is hard to encode as explicit IF-THEN rules." },
+        { n:8, u:"All", freq:"Very High", a:"Write short notes on any two: (i) Admissibility in A*, (ii) Conceptual Dependency primitives, (iii) Block World predicates, (iv) Limitations of Expert Systems. (14M)", b:"", hint:"Keep each short note crisp with 4–5 bullet points and 1 diagram/example." }
+      ]
+    }
+  ],
+
+  "305": [
+    { name:"Paper 1 — High-Probability Core (85%+ Repeat Likelihood)", tag:"Blueprint: 8 Qs · Attempt any 5 · 14M each",
+      qs:[
+        { n:1, u:"U1", freq:"Very High", a:"Contrast Procedural Programming with Object-Oriented Programming; explain features, merits, and demerits of OOP. (7M)", b:"Explain the Object Model and elements of OOP with an ATM system example. (7M)", hint:"Compare top-down vs. bottom-up, data security, reusability + Booch's 4 major pillars." },
+        { n:2, u:"U2", freq:"Very High", a:"Explain State, Behavior, and Identity of an object; write a C++ Student class demonstrating Encapsulation. (7M)", b:"Discuss Access Modifiers (private, protected, public), Static members, and Constructors & Destructors. (7M)", hint:"Make data members private, expose public getters/setters, include constructor & ~destructor." },
+        { n:3, u:"U3", freq:"Very High", a:"Explain Inheritance and its 5 types; solve Multiple Inheritance ambiguity (Diamond Problem) with a C++ program. (7M)", b:"Compare Association, Aggregation, and Composition with real-world UML/code examples. (7M)", hint:"Use `virtual public Person` in Student and Employee to resolve Diamond ambiguity." },
+        { n:4, u:"U3", freq:"Very High", a:"Explain Interfaces and Abstract Classes and discuss their role in object-oriented software design. (7M)", b:"Explain how interfaces / pure virtual classes enable polymorphism in C++ with code. (7M)", hint:"Abstract class has ≥1 `= 0` function and can hold data; Interface is 100% pure virtual contract." },
+        { n:5, u:"U4", freq:"Very High", a:"Contrast Static (compile-time) vs. Dynamic (run-time) Polymorphism with C++ examples. (7M)", b:"Differentiate: (i) Virtual vs. Pure Virtual function, (ii) Method Overloading vs. Method Overriding. (7M)", hint:"Show base-class pointer invoking overridden virtual method at runtime (vtable)." },
+        { n:6, u:"U4", freq:"High", a:"Explain Operator Overloading; design a Distance class (m, cm, mm) overloading + and − operators. (7M)", b:"Explain Friend Functions and Friend Classes with a C++ example; when are they justified? (7M)", hint:"Normalize mm→cm→m inside `Distance operator+(const Distance& d)`." },
+        { n:7, u:"U5", freq:"Very High", a:"Define Exception Handling (try, throw, catch); write a C++ program evaluating R = z/(x−y) throwing divide-by-zero. (7M)", b:"Explain Multithreading concepts, benefits, and String Handling in OOP. (7M)", hint:"Check `if (x == y) throw runtime_error(...)` inside try block." },
+        { n:8, u:"U5", freq:"Very High", a:"Explain Data Collections (STL containers/iterators) and design a Library or ATM Management System case study. (7M)", b:"Write short notes on any two: (i) Message Passing, (ii) Type Conversion, (iii) Virtual Destructor, (iv) File Handling. (7M)", hint:"Show key classes, relationships (aggregation/inheritance), collections, and exception hooks." }
+      ]
+    },
+    { name:"Paper 2 — C++ Coding, Diagrams & Design Heavy", tag:"Code & UML Practice Paper",
+      qs:[
+        { n:1, u:"U1", freq:"High", a:"Explain Implicit vs. Explicit Type Conversion and basic-to-class / class-to-basic conversions in C++. (7M)", b:"Discuss I/O processing, control statements, loops, and arrays in OOP languages with examples. (7M)", hint:"Show constructor conversion (basic→class) and conversion operator `operator int()` (class→basic)." },
+        { n:2, u:"U2", freq:"Very High", a:"Implement a Rectangle class (length, width) with area(), perimeter(), parameterized & copy constructors. (7M)", b:"Differentiate between Encapsulation and Data Abstraction; how do we identify candidate classes? (7M)", hint:"Nouns in problem statement → Candidate classes; Verbs → Services/methods." },
+        { n:3, u:"U3", freq:"High", a:"Differentiate between Generalization and Specialization with a class hierarchy diagram. (7M)", b:"Explain 'is-a' vs. 'has-a' relationships with C++ code snippets for Inheritance vs. Aggregation. (7M)", hint:"Aggregation holds a pointer/reference to an independently owned object." },
+        { n:4, u:"U4", freq:"High", a:"Write a C++ program using Function Overloading to compute area of Circle, Rectangle, and Triangle. (7M)", b:"Explain how Virtual Functions achieve run-time polymorphism using vptr and vtable. (7M)", hint:"Draw object memory layout pointing to class vtable of function pointers." },
+        { n:5, u:"U4", freq:"Medium", a:"Explain Static Member Functions and their restrictions compared to normal member functions. (7M)", b:"Write a C++ program using a Friend Function to swap private data of two distinct classes. (7M)", hint:"Declare `friend void swapData(A&, B&);` inside both classes." },
+        { n:6, u:"U5", freq:"High", a:"Write a C++ file-handling program to create Emp.dat, read records, compute net salary, and update in place. (7M)", b:"Explain multiple catch blocks, re-throwing exceptions, and `catch(...)` default handler. (7M)", hint:"Use `fstream` with `ios::in | ios::out | ios::binary`." },
+        { n:7, u:"U5", freq:"High", a:"Draw and explain an Object / Class Diagram for a Hospital Management System. (7M)", b:"Explain how STL `vector`, `list`, and `map` simplify collection management in OOP. (7M)", hint:"Include Patient, Doctor, Appointment, Billing classes and multiplicity links." },
+        { n:8, u:"U2/U4", freq:"High", a:"Differentiate: (a) Constructor vs. Destructor, (b) Encapsulation vs. Inheritance, (c) Early vs. Late Binding, (d) Class vs. Object. (14M)", b:"", hint:"4 crisp 3.5-mark comparison tables with syntax examples." }
+      ]
+    },
+    { name:"Paper 3 — Comprehensive & Conceptual Traps", tag:"Tricky Differentiations & Short Notes",
+      qs:[
+        { n:1, u:"U1", freq:"High", a:"What are the demerits of OOP? When might procedural programming still be preferred? (7M)", b:"Explain elements of the Object Model: Modularity, Hierarchy, Typing, Concurrency, and Persistence. (7M)", hint:"Demerits: larger binary/memory footprint, steeper design upfront, overkill for tiny scripts." },
+        { n:2, u:"U2", freq:"High", a:"Explain Shallow Copy vs. Deep Copy in Copy Constructors and why pointers require Deep Copy. (7M)", b:"Explain Message Passing and Object Life Cycle (creation, active use, destruction). (7M)", hint:"Shallow copy causes double-free bugs when destructors release shared heap pointers." },
+        { n:3, u:"U3", freq:"High", a:"Explain visibility modes in C++ inheritance (`public`, `protected`, `private` derivation table). (7M)", b:"Can an Abstract Class have a constructor? Justify with an example. (7M)", hint:"Yes—derived class constructors call the abstract base constructor to initialize base state." },
+        { n:4, u:"U4", freq:"High", a:"Why should a base class with virtual functions always have a Virtual Destructor? (7M)", b:"List operators that CANNOT be overloaded in C++ (`::`, `.`, `.*`, `?:`, `sizeof`) and explain why. (7M)", hint:"Deleting a derived object via base pointer without virtual destructor leaks derived resources." },
+        { n:5, u:"U5", freq:"High", a:"Explain String manipulation methods (append, substr, find, compare) and why `std::string` beats `char[]`. (7M)", b:"Discuss thread safety, race conditions, and benefits of Multithreading in modern applications. (7M)", hint:"`std::string` handles dynamic resizing automatically and prevents buffer overflows." },
+        { n:6, u:"U5", freq:"High", a:"Design an ATM System class model highlighting encapsulation, inheritance, and exception handling. (7M)", b:"Explain custom user-defined exception classes inheriting from `std::exception`. (7M)", hint:"Override `const char* what() const noexcept`." },
+        { n:7, u:"U3/U4", freq:"Medium", a:"Explain Constructor & Destructor execution order in Multilevel and Multiple Inheritance. (7M)", b:"Compare Compile-time Binding vs. Run-time Binding on performance and flexibility. (7M)", hint:"Constructors run Base → Derived; Destructors run in exact reverse Derived → Base." },
+        { n:8, u:"All", freq:"Very High", a:"Write short notes on any two: (i) Access Modifiers, (ii) Abstract Class vs. Interface, (iii) Data Collections, (iv) String Handling in OOP. (14M)", b:"", hint:"Include concise definitions, C++ syntax snippets, and 1 real-world use case each." }
+      ]
+    }
+  ]
+};
+
+// CREATIVE TEST LAB DATA (MCQ, MATCH PAIRS, STEP-ORDER CHALLENGES)
+const MCQ_DATA = [
+  { c:"301", q:"Which term describes vocal cues like pitch, pace, volume, and pauses during a technical presentation?", opts:["Kinesics","Paralanguage","Proxemics","Chronemics"], ans:1, exp:"Paralanguage covers vocal qualities (how something is said), whereas Kinesics is body movement and Proxemics is personal space." },
+  { c:"301", q:"Which intonation pattern is standard for a polite Yes/No question in English?", opts:["Falling tone (↘)","Flat monotone","Rising tone (↗)","Fall-rise-fall"], ans:2, exp:"Rising tone (↗) signals Yes/No questions and uncertainty; Falling tone (↘) signals statements and WH-questions." },
+  { c:"301", q:"How does an internal Memo differ structurally from an external Business Letter?", opts:["Memos require inside address & salutation","Memos use To/From/Date/Subject headers without salutation","Memos never state a subject","Letters cannot be formal"], ans:1, exp:"Memos are internal documents with a crisp To/From/Date/Subject header block and skip salutations/complimentary closes." },
+  { c:"301", q:"Which sequence represents the recommended strategy for delivering bad news in business communication?", opts:["Bad news → Buffer → Reason","Buffer → Reason → Bad news → Positive close","Reason → Positive close → Bad news","Direct refusal only"], ans:1, exp:"The indirect (buffer) approach softens impact: neutral buffer → objective reason → clear bad news → constructive close." },
+  { c:"302", q:"In Poisson approximation to Binomial, which three conditions must hold simultaneously?", opts:["n→∞, p→1, np=λ","n→∞, p→0, np=λ (finite)","n→0, p→0, np=1","n finite, p=0.5, np=λ"], ans:1, exp:"Poisson is the limiting case of Binomial as n→∞ and p→0 while mean np = λ stays finite." },
+  { c:"302", q:"For a small sample (n = 26, σ unknown), which test and degrees of freedom apply for a single-mean test?", opts:["Z-test, df = 26","t-test, df = 25","F-test, df = 25","Chi-square, df = 26"], ans:1, exp:"With n < 30 and unknown population σ, use Student's t-test with df = n − 1 = 25." },
+  { c:"302", q:"What is the degree of freedom for a Chi-Square (χ²) test of independence on a 2 × 2 contingency table?", opts:["4","3","2","1"], ans:3, exp:"df = (r − 1)(c − 1) = (2 − 1)(2 − 1) = 1 (critical value 3.841 at 5% L.O.S.)." },
+  { c:"302", q:"Which continuous distribution uniquely satisfies the memoryless property P(X > s + t | X > s) = P(X > t)?", opts:["Normal distribution","Exponential distribution","Uniform distribution","Chi-square distribution"], ans:1, exp:"Exponential distribution is the unique continuous memoryless distribution (mean 1/λ, variance 1/λ²)." },
+  { c:"303", q:"You are asked to apply Binary Search to [21, 12, 36, 32, 38, 5, 10] in an RGPV exam. What MUST be step 1?", opts:["Pick mid = 32 immediately","Sort the array in ascending order first","Convert to a linked list","Hash the keys mod 7"], ans:1, exp:"Classic RGPV Dec 2024 trap! Binary Search ONLY works on sorted arrays—always sort first." },
+  { c:"303", q:"What is the worst-case time complexity of Quick Sort vs. Merge Sort?", opts:["Both O(n log n)","Quick O(n²), Merge O(n log n)","Quick O(n log n), Merge O(n²)","Both O(n²)"], ans:1, exp:"Quick Sort degrades to O(n²) on already-sorted input with poor pivot choice; Merge Sort is always O(n log n)." },
+  { c:"303", q:"Inserting into the Right subtree of the Left child of an unbalanced AVL node triggers which rotation?", opts:["Single LL rotation","Single RR rotation","Double LR rotation","Double RL rotation"], ans:2, exp:"Left-Right (LR) imbalance requires a Left rotation on the left child followed by a Right rotation on the unbalanced node." },
+  { c:"303", q:"Why does Dijkstra's shortest path algorithm fail on graphs with negative edge weights?", opts:["It uses DFS instead of BFS","Once a vertex is finalized, it assumes no later path can shorten it","It cannot handle directed edges","It only works on trees"], ans:1, exp:"Dijkstra's greedy relaxation assumes path cost never decreases by adding more edges—violated by negative weights." },
+  { c:"304", q:"In A* search f(n) = g(n) + h(n), what happens if heuristic h(n) OVERESTIMATES the true remaining cost h*(n)?", opts:["Search remains guaranteed optimal","Optimality is lost (may return suboptimal path)","It becomes identical to BFS","It runs in O(1)"], ans:1, exp:"A* is guaranteed optimal only when h(n) is admissible (h(n) ≤ h*(n) everywhere)." },
+  { c:"304", q:"In Alpha-Beta Pruning, a branch is cut off (pruned) immediately whenever:", opts:["α < β","α ≥ β","α == 0","β == ∞"], ans:1, exp:"Once α ≥ β, the opponent already has a better guaranteed move elsewhere, so remaining siblings cannot affect the root." },
+  { c:"304", q:"In Resolution Refutation, what are you trying to derive after negating the goal and converting to CNF?", opts:["A tautology","The Empty Clause (□ / NIL)","A Horn clause","A semantic net"], ans:1, exp:"Deriving the empty clause (contradiction) proves the negated goal is impossible, hence the original goal is true." },
+  { c:"304", q:"Which chaining strategy is goal-driven and preferred by medical diagnosis Expert Systems?", opts:["Forward Chaining","Backward Chaining","Random Walk","Hill Climbing"], ans:1, exp:"Backward chaining starts from a candidate diagnosis (goal) and checks if patient symptoms support it." },
+  { c:"305", q:"How is Multiple Inheritance ambiguity (Diamond Problem) resolved in C++?", opts:["Using friend functions","Declaring the common base as a virtual base class","Using static variables","Using operator overloading"], ans:1, exp:"`class Student : virtual public Person` ensures only one shared copy of Person exists in the derived object." },
+  { c:"305", q:"Which relationship represents a STRONG 'part-of' ownership where child objects cannot exist without the parent?", opts:["Association","Aggregation","Composition","Generalization"], ans:2, exp:"Composition (e.g., House–Room) ties child lifetime to parent; Aggregation (Department–Teacher) allows independent child lifetime." },
+  { c:"305", q:"What makes a C++ class an Abstract Class?", opts:["Having only private members","Having at least one pure virtual function (= 0)","Using static methods","Having a friend class"], ans:1, exp:"Declaring at least one pure virtual function (`virtual void f() = 0;`) prevents direct instantiation." },
+  { c:"305", q:"Which C++ operator CANNOT be overloaded?", opts:["+","[]","==","?: (ternary)"], ans:3, exp:"`::`, `.`, `.*`, `?:`, and `sizeof` cannot be overloaded in C++." }
+];
+
+const MATCH_BOARDS = {
+  "301": [
+    ["Kinesics", "Body posture, gestures & eye contact"],
+    ["Proxemics", "Use of physical space & distance"],
+    ["Paralanguage", "Pitch, tone, tempo & vocal pauses"],
+    ["Chronemics", "Use of time & punctuality cues"],
+    ["Unity", "One central idea per paragraph"]
+  ],
+  "302": [
+    ["Chebyshev's Inequality", "P(|X−μ| ≥ kσ) ≤ 1/k²"],
+    ["Exponential Mean", "1 / λ (memoryless)"],
+    ["Chi-Square df (r×c)", "(r − 1)(c − 1)"],
+    ["Kurtosis β₂ = 3", "Mesokurtic (Normal bell)"],
+    ["Snedecor's F-test", "Ratio of two sample variances S₁²/S₂²"]
+  ],
+  "303": [
+    ["AVL Tree Lookup", "O(log n) guaranteed via rotations"],
+    ["B+ Tree", "All records in linked leaves (DBMS)"],
+    ["Kruskal's MST", "Sorts edges + Union-Find"],
+    ["BFS Traversal", "Uses Queue; unweighted shortest path"],
+    ["Separate Chaining", "Linked list per hash bucket"]
+  ],
+  "304": [
+    ["A* Evaluation", "f(n) = g(n) + h(n) (admissible h)"],
+    ["AO* Search", "Solves AND-OR problem reduction"],
+    ["Alpha-Beta Cut-Off", "Prune siblings when α ≥ β"],
+    ["Scripts (Schank)", "Stereotyped event sequence (props/roles)"],
+    ["Explanation Facility", "Answers WHY and HOW in Expert Systems"]
+  ],
+  "305": [
+    ["Encapsulation", "Bundles data + methods with access control"],
+    ["Virtual Function", "Enables run-time dynamic dispatch (vtable)"],
+    ["Composition", "Strong part-of; child dies with parent"],
+    ["Friend Function", "Non-member granted private access"],
+    ["try / throw / catch", "Structured runtime exception handling"]
+  ]
+};
+
+const ORDER_CHALLENGES = [
+  { c:"301", title:"Technical Communication Process (Sender to Feedback)",
+    steps:["Sender conceives the technical idea","Encoding message into words/diagrams","Transmission through chosen channel","Receiver decodes and interprets message","Feedback returns to close the loop"] },
+  { c:"302", title:"Hypothesis Testing Workflow (RGPV Standard 5 Steps)",
+    steps:["State Null Hypothesis (H₀) and Alternative (H₁)","Choose Level of Significance (α = 5% or 1%)","Select test statistic (Z, t, F, or χ²) & compute value","Find critical table value for required degrees of freedom","Compare |calculated| vs. critical value to accept/reject H₀"] },
+  { c:"303", title:"Infix to Postfix Conversion Logic (Using Operator Stack)",
+    steps:["Scan infix expression from left to right","Append operands directly to postfix output","Push '(' onto stack; on ')' pop until matching '('","Pop operators of higher/equal precedence before pushing current","After input ends, pop all remaining operators to output"] },
+  { c:"304", title:"Resolution Refutation Proof Procedure (FOPL)",
+    steps:["Convert all Knowledge Base sentences into CNF clauses","Negate the target Goal and convert it to CNF","Add negated goal clauses to the clause set","Unify and resolve pairs with complementary literals","Derive the Empty Clause (□) to confirm proof"] },
+  { c:"305", title:"Runtime Polymorphism Dispatch in C++",
+    steps:["Declare virtual function in Base class","Override the function with identical signature in Derived class","Create Base class pointer pointing to Derived object","Invoke method through Base pointer (`ptr->show()`)","Runtime looks up Derived vtable via vptr and executes Derived method"] }
+];
+
+// APP STATE & STORAGE
+const $ = s => document.querySelector(s);
+const KEY = 'rgpv3_pro_v1';
+let store = { s:{}, t:'espresso', txt:{}, pyq:{}, ap:{} };
+try { store = { ...store, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch(e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e) {} };
+
+const U = UNITS_DATA.map((d, i) => ({
+  i, c: d.c, u: d.u, t: d.t, tags: d.tags, q: d.q,
+  md: d.pts.map(x => '- ' + x).join('\n'),
+  x: 0, y: 0, vx: 0, vy: 0, pin: false
+}));
+
+const st = u => store.s[u.t] || 'gap';
+const body = u => store.txt[u.t] ?? u.md;
+const byT = t => U.find(u => u.t.toLowerCase() === t.toLowerCase());
+const links = u => [...body(u).matchAll(/\[\[(.+?)\]\]/g)].map(m => byT(m[1])).filter(Boolean);
+const near = u => [...new Set([...links(u), ...U.filter(v => links(v).includes(u))])];
+const esc = s => String(s).replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
+const md = s => esc(s)
+  .replace(/\[\[(.+?)\]\]/g, (m, t) => `<a data-u="${byT(t)?.i ?? ''}">${t}</a>`)
+  .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+  .replace(/`([^`]+)`/g, '<code>$1</code>')
+  .replace(/^## (.+)$/gm, '<h2>$1</h2>')
+  .replace(/^- (.+)$/gm, '• $1')
+  .replace(/\n/g, '<br>');
+
+let cur = U[13]; // AL-303 U3 AVL Trees default
+let mode = 'notes', filter = 'all', edit = false, idx = 0, gapsOnly = true;
+let quizSub = 'ALL', quizTab = 'mcq', mcqIdx = 0, mcqScore = 0, mcqStreak = 0, mcqAnswered = false;
+let matchSub = '303', matchLeft = null, matchedPairs = new Set(), matchShuffledR = [];
+let orderIdx = 0, orderList = [], orderChecked = false;
+let paperSub = '303', paperSec = 'pyq', pyqYr = 'ALL', pyqUnit = 'ALL', apIdx = 0;
+let timerSec = 10800, timerRun = false, timerInt = null;
+
+// NAVIGATION WITH SLIDING PILL & VIEW TRANSITIONS
+const MODES = ['notes', 'reel', 'graph', 'quiz', 'papers'];
+function setMode(m, instant = false) {
+  const go = () => {
+    mode = m;
+    for (const s of MODES) $('#' + s).hidden = (s !== m);
+    document.querySelectorAll('nav button').forEach((b, i) => {
+      b.classList.toggle('on', b.dataset.m === m);
+      if (b.dataset.m === m) $('#pill').style.transform = `translateX(${i * 100}%)`;
+    });
+    render();
+    if (m === 'graph') { size(); fit(); }
+  };
+  if (!instant && document.startViewTransition && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    document.startViewTransition(go);
+  } else {
+    go();
+  }
+}
+function openUnit(u) { cur = u; edit = false; setMode('notes'); }
+function mark(u, v) { store.s[u.t] = v; save(); render(); }
+
+// 35MM FILMSTRIP PROGRESS BAR
+function strip() {
+  $('#strip').innerHTML = HUBS.map(c => {
+    const m = U.filter(u => u.c === c);
+    return `<div class="g" style="flex:${m.length}"><div>${m.map(u =>
+      `<button class="${st(u)}${u === cur ? ' cur' : ''}" data-u="${u.i}" title="AL-${u.c} U${u.u}: ${esc(u.t)} (${st(u)})" aria-label="${esc(u.t)}"></button>`
+    ).join('')}</div><span>AL-${c} · ${SUB[c].name.split(' ')[0]}</span></div>`;
+  }).join('');
+  $('#gap').textContent = U.some(u => st(u) === 'gap') ? 'Study next gap' : 'All 26 mastered!';
+}
+
+function render() {
+  strip();
+  const done = U.filter(u => st(u) === 'done').length;
+  $('#stat').innerHTML = `<b>${Math.round(done / U.length * 100)}%</b> ${done}/${U.length}`;
+  if (mode === 'notes') renderNotes();
+  if (mode === 'reel') renderReel();
+  if (mode === 'graph') { inspect(); heat(.06); }
+  if (mode === 'quiz') renderQuiz();
+  if (mode === 'papers') renderPapers();
+}
+
+// MODE 1: SIDEBAR & ANALOG NOTEBOOK SHEET
+function renderTree() {
+  const q = $('#q').value.toLowerCase();
+  $('#filt').innerHTML = ['all', 'gap', 'done'].map(f =>
+    `<button data-f="${f}" class="${f === filter ? 'on' : ''}">${f[0].toUpperCase() + f.slice(1)}</button>`
+  ).join('');
+  $('#tree').innerHTML = HUBS.map(c => {
+    const all = U.filter(u => u.c === c);
+    const k = all.filter(u => st(u) === 'done').length;
+    const v = all.filter(u => (filter === 'all' || st(u) === filter) && (u.t + body(u)).toLowerCase().includes(q));
+    return `<details ${c === cur.c || q ? 'open' : ''}>
+      <summary><i class="ring" style="--p:${(k / all.length) * 100}"></i><span>${SUB[c].name}<small>AL-${c} · ${k}/${all.length} units</small></span></summary>
+      ${v.map(u => `<button class="u ${u === cur ? 'on' : ''}" data-u="${u.i}"><i class="d ${st(u)}"></i><span>U${u.u} · ${esc(u.t)}</span></button>`).join('') || '<p style="font-size:12px;color:var(--mu);padding:4px 8px">No matching units.</p>'}
+    </details>`;
+  }).join('');
+}
+
+let lastUnit = null;
+function renderNotes() {
+  renderTree();
+  const m = U.filter(u => u.c === cur.c);
+  const fresh = lastUnit !== cur;
+  lastUnit = cur;
+  const pts = body(cur).split('\n').filter(Boolean).map((l, i) =>
+    `<li style="--i:${i}" class="${/[=≤≥Σ∫→]/.test(l) ? 'fx' : ''}"><span>${md(l.replace(/^- /, ''))}</span></li>`
+  ).join('');
+  const relPyqs = PYQ_DATA.filter(p => p.c === cur.c && p.u === cur.u).length;
+
+  $('#note').innerHTML = `<div class="sheet">
+    <i class="tape"></i>
+    <div class="stamp ${st(cur)}">${{ gap:'Gap', mid:'Mid-Sem', done:'Done' }[st(cur)]}</div>
+    <span class="n" style="font-size:12px">AL-${cur.c} · ${SUB[cur.c].name} · Unit ${cur.u} of ${m.length}</span>
+    <h1>${esc(cur.t)}</h1>
+    <div class="tags-row">${cur.tags.map(tg => `<span class="pill-tag">${esc(tg)}</span>`).join('')}</div>
+    <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+      <div class="seg">${[['gap','Gap'],['mid','Mid-Sem'],['done','Done']].map(([v,l]) =>
+        `<button data-s="${v}" class="${st(cur) === v ? 'on' : ''}">${l}</button>`
+      ).join('')}</div>
+      <button id="ed">${edit ? 'Preview' : 'Edit Notes'}</button>
+      <button id="dr">Backlinks (${near(cur).length})</button>
+      <button id="jumpPyq">PYQs (${relPyqs})</button>
+    </div>
+    ${edit ? `<textarea id="ta">${esc(body(cur))}</textarea>` : `<ul class="pts ${fresh ? 'in' : ''}">${pts}</ul>`}
+    <div class="slate">
+      <div class="clap"></div>
+      <section>
+        <span class="n" style="font-size:11px;opacity:.75">SCENE AL-${cur.c} · UNIT ${cur.u} · VERIFIED RGPV EXAM QUESTION</span>
+        <blockquote>${esc(cur.q)}</blockquote>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button id="reh">Rehearse in Reel</button>
+          <button id="goPaper">Open 70M Assumption Paper</button>
+        </div>
+      </section>
+    </div>
+    <div id="w"></div>
+    <div class="pn">
+      ${[[cur.i - 1, '← '], [cur.i + 1, '']].map(([i, a]) =>
+        U[i] ? `<button data-u="${i}">${a}AL-${U[i].c} U${U[i].u}: ${esc(U[i].t)}${a ? '' : ' →'}</button>` : '<span></span>'
+      ).join('')}
+    </div>
+  </div>`;
+
+  $('#ed').onclick = () => { edit = !edit; renderNotes(); };
+  $('#dr').onclick = () => { $('#drawer').hidden = !$('#drawer').hidden; };
+  $('#jumpPyq').onclick = () => { paperSub = cur.c; paperSec = 'pyq'; pyqUnit = String(cur.u); pyqYr = 'ALL'; setMode('papers'); };
+  $('#reh').onclick = () => { gapsOnly = false; idx = cur.i; flip(false); setMode('reel'); };
+  $('#goPaper').onclick = () => { paperSub = cur.c; paperSec = 'assume'; apIdx = 0; setMode('papers'); };
+  if (edit) $('#ta').oninput = e => { store.txt[cur.t] = e.target.value; save(); };
+
+  $('#drawer').innerHTML = `
+    <h2>Linked Units</h2>
+    ${near(cur).map(u => `<p style="margin:6px 0"><a data-u="${u.i}">AL-${u.c} · ${esc(u.t)}</a></p>`).join('') || '<p style="font-size:13px;color:var(--mu)">Add [[Unit Title]] inside notes to create graph links.</p>'}
+    <h2 style="margin-top:22px">RGPV Marks Split</h2>
+    <p class="n" style="font-size:12px;color:var(--mu)">${SUB[cur.c].marks}</p>
+    <p style="font-size:12.5px;color:var(--mu)">End-Sem Paper: 8 questions offered, attempt any 5 (14 marks each = 70 marks, 3 hours).</p>
+  `;
+
+  // 5 Interactive Embedded Lab Widgets
+  const wEl = $('#w');
+  if (cur.c === '303' && cur.u === 2) widgetPostfix(wEl);
+  if (cur.c === '303' && cur.u === 3) widgetAVL(wEl);
+  if (cur.c === '302' && (cur.u === 2 || cur.u === 4)) widgetNormal(wEl);
+  if (cur.c === '304' && cur.u === 4) widgetAlphaBeta(wEl);
+  if (cur.c === '305' && cur.u === 4) widgetVTable(wEl);
+}
+
+// WIDGETS
+const svgLine = (a,b,c,d) => `<path class="draw" pathLength="1" d="M${a} ${b}L${c} ${d}"/>`;
+const svgDot = (x,y,t,o=1) => `<g opacity="${o}"><circle cx="${x}" cy="${y}" r="16" fill="var(--s)" stroke="var(--ac)" stroke-width="1.8"/><text x="${x}" y="${y+4}" text-anchor="middle">${t}</text></g>`;
+
+function widgetPostfix(w) {
+  const exprs = ["A+(B+D)/E-F*(G+H/K)", "A+B*(C-D)", "(A+B)*C-D/E"];
+  let ei = 0, stepIdx = 0, steps = [];
+  const prec = ch => ch === '^' ? 3 : (ch === '*' || ch === '/') ? 2 : (ch === '+' || ch === '-') ? 1 : 0;
+  const build = ex => {
+    const st = [], out = [], arr = [];
+    for (const ch of ex) {
+      if (/[A-Z0-9]/i.test(ch)) { out.push(ch); arr.push({ ch, stack:[...st], out:out.join(''), note:`Operand '${ch}' → output` }); }
+      else if (ch === '(') { st.push(ch); arr.push({ ch, stack:[...st], out:out.join(''), note:`Push '('` }); }
+      else if (ch === ')') {
+        while (st.length && st[st.length-1] !== '(') out.push(st.pop());
+        st.pop();
+        arr.push({ ch, stack:[...st], out:out.join(''), note:`Pop until '('` });
+      } else {
+        while (st.length && prec(st[st.length-1]) >= prec(ch)) out.push(st.pop());
+        st.push(ch);
+        arr.push({ ch, stack:[...st], out:out.join(''), note:`Operator '${ch}' pushed after higher/equal popped` });
+      }
+    }
+    while (st.length) out.push(st.pop());
+    arr.push({ ch:'END', stack:[], out:out.join(''), note:'Flush remaining stack → Final Postfix!' });
+    return arr;
+  };
+  const renderW = () => {
+    const s = steps[stepIdx] || steps[0];
+    w.innerHTML = `<div class="card">
+      <h2>Infix → Postfix Stack Tracer (RGPV Dec 2023)</h2>
+      <p class="n" style="font-size:13px">Expression: <b>${exprs[ei]}</b> &nbsp;|&nbsp; Step ${stepIdx+1}/${steps.length}</p>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0">
+        <button id="pfPrev">← Step</button>
+        <button id="pfNext">Step →</button>
+        <button id="pfSwap">Switch Expression</button>
+      </div>
+      <p class="n" style="font-size:13px">Scanning: <b>${s.ch}</b> — ${s.note}</p>
+      <div style="font-size:12px" class="n">Operator Stack:</div>
+      <div class="stack-box">${s.stack.length ? s.stack.map(x => `<span class="stack-cell">${x}</span>`).join('') : '<span class="n" style="opacity:.6">(empty)</span>'}</div>
+      <p class="n" style="font-size:14px">Postfix Output: <b>${s.out || '—'}</b></p>
+    </div>`;
+    w.querySelector('#pfPrev').onclick = () => { stepIdx = Math.max(0, stepIdx - 1); renderW(); };
+    w.querySelector('#pfNext').onclick = () => { stepIdx = Math.min(steps.length - 1, stepIdx + 1); renderW(); };
+    w.querySelector('#pfSwap').onclick = () => { ei = (ei + 1) % exprs.length; steps = build(exprs[ei]); stepIdx = 0; renderW(); };
+  };
+  steps = build(exprs[ei]);
+  renderW();
+}
+
+function widgetAVL(w) {
+  let root = null, log = [];
+  const h = n => n ? n.h : 0;
+  const up = n => (n.h = 1 + Math.max(h(n.l), h(n.r)), n);
+  const rr = n => { const a = n.l; n.l = a.r; a.r = up(n); return up(a); };
+  const rl = n => { const a = n.r; n.r = a.l; a.l = up(n); return up(a); };
+  const ins = (n, k) => {
+    if (!n) return { k, h: 1 };
+    if (k === n.k) return n;
+    const s = k < n.k ? 'l' : 'r';
+    n[s] = ins(n[s], k);
+    up(n);
+    const b = h(n.l) - h(n.r);
+    if (b > 1) { const z = k > n.l.k; if (z) n.l = rl(n.l); log.push((z ? 'LR' : 'LL') + ' at ' + n.k); return rr(n); }
+    if (b < -1) { const z = k < n.r.k; if (z) n.r = rr(n.r); log.push((z ? 'RL' : 'RR') + ' at ' + n.k); return rl(n); }
+    return n;
+  };
+  w.innerHTML = `<div class="card">
+    <h2>AVL Tree Rotation Simulator</h2>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+      <input id="ak" type="number" placeholder="Key (e.g. 20)" style="width:130px">
+      <button id="ai">Insert</button>
+      <button id="apreset">Load RGPV Dec '23 Seq</button>
+      <button id="ax">Reset</button>
+    </div>
+    <p id="al" class="n" style="font-size:12.5px;margin:10px 0"></p>
+    <svg class="viz" viewBox="0 0 600 280"></svg>
+  </div>`;
+  const draw = () => {
+    let e = '', d = '';
+    const go = (n, x, y, g) => {
+      for (const [c, s] of [[n.l, -1], [n.r, 1]]) if (c) { e += svgLine(x, y, x + s * g, y + 54); go(c, x + s * g, y + 54, g / 2); }
+      d += svgDot(x, y, n.k);
+    };
+    if (root) go(root, 300, 28, 145);
+    w.querySelector('svg').innerHTML = e + d;
+    w.querySelector('#al').textContent = log.length ? 'Rotations: ' + log.join(' → ') : 'Insert keys (try 30, 10, 20 for LR) or click Load RGPV Dec \'23 Seq.';
+  };
+  w.querySelector('#ai').onclick = () => {
+    const i = w.querySelector('#ak');
+    if (i.value !== '' && h(root) < 5) { root = ins(root, +i.value); draw(); }
+    i.value = ''; i.focus();
+  };
+  w.querySelector('#apreset').onclick = () => {
+    root = null; log = [];
+    [16, 23, 9, 64, 29, 73, 83].forEach(k => root = ins(root, k));
+    draw();
+  };
+  w.querySelector('#ax').onclick = () => { root = null; log = []; draw(); };
+  draw();
+}
+
+function widgetAlphaBeta(w) {
+  let L = [3, 5, 6, 9, 1, 2, 0, 7];
+  w.innerHTML = `<div class="card">
+    <h2>Alpha-Beta Pruning Tree Explorer</h2>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <button id="br">Run Alpha-Beta Pruning</button>
+      <button id="bn">Randomize Leaves</button>
+    </div>
+    <p id="bt" class="n" style="font-size:12.5px;margin:10px 0"></p>
+    <svg class="viz" viewBox="0 0 600 235"></svg>
+  </div>`;
+  const draw = run => {
+    const seen = new Set(), val = {};
+    const go = (d, i, a, b) => {
+      const id = d + '.' + i; seen.add(id);
+      if (d === 3) return val[id] = L[i];
+      const isMax = d !== 1;
+      let v = isMax ? -99 : 99;
+      for (const k of [2 * i, 2 * i + 1]) {
+        const x = go(d + 1, k, a, b);
+        v = isMax ? Math.max(v, x) : Math.min(v, x);
+        if (isMax) a = Math.max(a, v); else b = Math.min(b, v);
+        if (a >= b) break;
+      }
+      return val[id] = v;
+    };
+    if (run) go(0, 0, -99, 99);
+    let e = '', n = '';
+    for (let d = 0; d < 4; d++) for (let i = 0; i < (1 << d); i++) {
+      const x = 600 * (i + .5) / (1 << d), y = 24 + d * 62, id = d + '.' + i, o = !run || seen.has(id) ? 1 : .2;
+      if (d < 3) for (const k of [2 * i, 2 * i + 1]) if (!run || seen.has((d + 1) + '.' + k)) e += svgLine(x, y, 600 * (k + .5) / (2 << d), y + 62);
+      n += svgDot(x, y, d === 3 ? L[i] : val[id] ?? (d === 1 ? 'MIN' : 'MAX'), o);
+    }
+    w.querySelector('svg').innerHTML = e + n;
+    const pruned = 15 - seen.size;
+    w.querySelector('#bt').textContent = run ? `Root MAX value = ${val['0.0']} · ${pruned} node(s) pruned (faded).` : 'Root = MAX → MIN → MAX → Leaves. Click Run to watch α ≥ β cut-offs.';
+  };
+  w.querySelector('#br').onclick = () => draw(true);
+  w.querySelector('#bn').onclick = () => { L = L.map(() => (Math.random() * 10) | 0); draw(false); };
+  draw(false);
+}
+
+function widgetNormal(w) {
+  w.innerHTML = `<div class="card">
+    <h2>Normal Distribution & Z-Score Explorer</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:6px">
+      <label class="n" style="font-size:12px;margin-right:10px">μ <input type="range" id="nm" min="20" max="70" value="30" style="vertical-align:middle;padding:0"></label>
+      <label class="n" style="font-size:12px;margin-right:10px">σ <input type="range" id="ns" min="3" max="20" value="5" style="vertical-align:middle;padding:0"></label>
+      <label class="n" style="font-size:12px;margin-right:10px">x <input type="range" id="nx" min="0" max="100" value="40" style="vertical-align:middle;padding:0"></label>
+    </div>
+    <p class="n" id="nr" style="font-size:13px;margin:10px 0"></p>
+    <svg class="viz" viewBox="0 0 600 210"></svg>
+  </div>`;
+  const Phi = z => {
+    const t = 1 / (1 + .2316419 * Math.abs(z));
+    const p = Math.exp(-z * z / 2) / 2.5066283 * t * (.31938153 + t * (-.35656378 + t * (1.78147794 + t * (-1.82125598 + t * 1.33027443))));
+    return z > 0 ? 1 - p : p;
+  };
+  const draw = () => {
+    const m = +w.querySelector('#nm').value, s = +w.querySelector('#ns').value, x = +w.querySelector('#nx').value;
+    const z = (x - m) / s;
+    const y = v => 190 - 165 * Math.exp(-(((v - m) / s) ** 2) / 2);
+    let p = 'M0 ' + y(0), a = 'M0 190';
+    for (let v = 0; v <= 100; v++) { p += `L${v * 6} ${y(v)}`; if (v <= x) a += `L${v * 6} ${y(v)}`; }
+    w.querySelector('svg').innerHTML = `<path d="${a}L${x * 6} 190Z" fill="var(--ac)" opacity=".26"/><path class="draw" pathLength="1" d="${p}"/><line x1="${x*6}" y1="${y(x)}" x2="${x*6}" y2="190" stroke="var(--ac)" stroke-dasharray="4 3"/><text x="4" y="206">0</text><text x="290" y="206">μ=${m}</text><text x="572" y="206">100</text>`;
+    w.querySelector('#nr').textContent = `μ = ${m} · σ = ${s} · x = ${x} · z = ${z.toFixed(2)} · P(X ≤ x) = ${Phi(z).toFixed(4)} · P(X ≥ x) = ${(1 - Phi(z)).toFixed(4)}`;
+  };
+  w.oninput = draw;
+  draw();
+}
+
+function widgetVTable(w) {
+  let isVirtual = true;
+  const draw = () => {
+    w.innerHTML = `<div class="card">
+      <h2>Compile-Time vs. Runtime V-Table Dispatch (OOPM)</h2>
+      <div style="display:flex;gap:8px;margin-bottom:10px">
+        <button id="vtOn" class="${isVirtual ? 'on' : ''}">With virtual (Dynamic)</button>
+        <button id="vtOff" class="${!isVirtual ? 'on' : ''}">Without virtual (Static)</button>
+      </div>
+      <pre class="n" style="font-size:12.5px;overflow:auto;padding:12px;border-radius:8px;background:color-mix(in srgb,var(--ink) 8%,transparent)">Base* ptr = new Derived();\nptr->show(); // ${isVirtual ? 'Looks up Derived::vtable via vptr → calls Derived::show()!' : 'Bound at compile time to pointer type Base* → calls Base::show()!'}</pre>
+      <p style="font-size:13.5px;margin:8px 0 0"><b>Dispatch Path:</b> ${isVirtual ? 'ptr → Derived Object [vptr] → Derived V-Table → <b>Derived::show()</b> (Late Binding)' : 'Compiler sees Base* → direct jump to <b>Base::show()</b> (Early Binding)'}</p>
+    </div>`;
+    w.querySelector('#vtOn').onclick = () => { isVirtual = true; draw(); };
+    w.querySelector('#vtOff').onclick = () => { isVirtual = false; draw(); };
+  };
+  draw();
+}
+
+// MODE 2: REEL SPRINT
+const deck = () => U.filter(u => !gapsOnly || st(u) === 'gap');
+let card = null, flipped = false;
+function renderReel() {
+  const d = deck();
+  idx = (idx + d.length) % (d.length || 1);
+  card = d[idx];
+  $('#rf').textContent = gapsOnly ? 'Gaps only' : 'All 26 units';
+  $('#count').textContent = d.length ? `${idx + 1} / ${d.length}` : '0';
+  $('#front').innerHTML = card
+    ? `<p class="n" style="font-size:12px">AL-${card.c} · Unit ${card.u} · ${SUB[card.c].name}</p><h1>${esc(card.t)}</h1><p>${esc(card.q)}</p>`
+    : '<h2>Zero gaps remaining!</h2><p>Switch to All 26 units to revise everything.</p>';
+  $('#back').innerHTML = card ? `<h2>${esc(card.t)}</h2>${md(body(card))}` : '';
+}
+const flip = v => { flipped = v; $('#flip').style.transform = v ? 'rotateY(180deg)' : ''; };
+const stepReel = n => { flip(false); idx += n; renderReel(); };
+$('#flip').onclick = e => { if (e.target.dataset.u === undefined) flip(!flipped); };
+$('#flip').onpointermove = e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.transform = `rotateY(${(flipped ? 180 : 0) + ((e.clientX - r.x) / r.width - .5) * 7}deg) rotateX(${(.5 - (e.clientY - r.y) / r.height) * 7}deg)`;
+};
+$('#flip').onpointerleave = () => flip(flipped);
+$('#prev').onclick = () => stepReel(-1);
+$('#next').onclick = () => stepReel(1);
+$('#rf').onclick = () => { gapsOnly = !gapsOnly; idx = 0; flip(false); renderReel(); };
+$('#lock').onclick = () => { if (card) { flip(false); mark(card, 'done'); if (!gapsOnly) stepReel(1); } };
+$('#deep').onclick = () => { if (card) openUnit(card); };
+
+// MODE 3: ARTISTIC KNOWLEDGE CONSTELLATION GRAPH (4 LAYOUTS, ZERO VIBRATION)
+const cv = $('#gCanvas'), g = cv.getContext('2d');
+let W = 800, H = 520, cam = { x: 0, y: 0, z: 1 }, lay = 'constellation';
+let labels = 1, spot = 0, sub = '', find = '', alpha = 1, sel = null, hov = null, drag = null, pings = [], fly = null;
+const stars = Array.from({ length: 85 }, (_, i) => ({
+  x: (Math.sin(i * 12.9898) * 43758.5453 % 1) * 1600 - 800,
+  y: (Math.cos(i * 78.233) * 19341.123 % 1) * 1100 - 550,
+  r: 0.7 + (i % 3) * 0.45,
+  a: 0.12 + (i % 5) * 0.06
+}));
+const heat = a => { alpha = Math.max(alpha, a); };
+const col = c => SUB[c]?.color || '#e5925e';
+U.forEach(u => {
+  const k = HUBS.indexOf(u.c);
+  const ang = (k / HUBS.length) * Math.PI * 2 + u.u * 0.42;
+  u.x = Math.cos(ang) * (150 + u.u * 26);
+  u.y = Math.sin(ang) * (150 + u.u * 26);
+});
+
+function size() {
+  const d = devicePixelRatio || 1;
+  W = cv.clientWidth || 800; H = cv.clientHeight || 520;
+  cv.width = W * d; cv.height = H * d;
+  g.setTransform(d, 0, 0, d, 0, 0);
+}
+
+function target(u) {
+  const k = HUBS.indexOf(u.c), m = U.filter(v => v.c === u.c), j = m.indexOf(u);
+  if (lay === 'orbital') {
+    const R = 105 + k * 72, a = (j / m.length) * Math.PI * 2 + k * 0.65;
+    return [Math.cos(a) * R, Math.sin(a) * R];
+  }
+  if (lay === 'ego') {
+    const center = sel || cur;
+    if (u === center) return [0, 0];
+    const n1 = near(center);
+    const i1 = n1.indexOf(u);
+    if (i1 !== -1) {
+      const a = (i1 / Math.max(1, n1.length)) * Math.PI * 2 - Math.PI / 2;
+      return [Math.cos(a) * 165, Math.sin(a) * 165];
+    }
+    const rest = U.filter(x => x !== center && !n1.includes(x));
+    const i2 = rest.indexOf(u);
+    const a2 = (i2 / Math.max(1, rest.length)) * Math.PI * 2;
+    return [Math.cos(a2) * 340, Math.sin(a2) * 340];
+  }
+  // Priority Tiers
+  const s = ['gap', 'mid', 'done'].indexOf(st(u));
+  const bucket = U.filter(v => st(v) === st(u));
+  const row = bucket.indexOf(u);
+  return [(s - 1) * 420 + (row % 2) * 185 - 92, Math.floor(row / 2) * 60 - 270];
+}
+
+function sim() {
+  if (lay !== 'constellation') {
+    for (const u of U) {
+      if (u.pin || u === drag?.n) continue;
+      const [tx, ty] = target(u);
+      u.x = Math.abs(tx - u.x) < 0.2 ? tx : u.x + (tx - u.x) * 0.14;
+      u.y = Math.abs(ty - u.y) < 0.2 ? ty : u.y + (ty - u.y) * 0.14;
+      u.vx = u.vy = 0;
+    }
+    return;
+  }
+  if (alpha < 0.008) return; // Completely frozen -> ZERO vibration!
+  alpha *= drag?.n ? 0.99 : 0.982;
+  for (const u of U) {
+    const k = (HUBS.indexOf(u.c) / HUBS.length) * Math.PI * 2 - Math.PI / 2;
+    u.vx += (Math.cos(k) * 250 - u.x) * 0.012 * alpha;
+    u.vy += (Math.sin(k) * 250 - u.y) * 0.012 * alpha;
+    for (const v of U) if (u !== v) {
+      const dx = u.x - v.x, dy = u.y - v.y;
+      const d2 = Math.max(dx * dx + dy * dy, 480);
+      const f = Math.min(10, (1300 * alpha) / d2);
+      u.vx += dx * f * 0.12;
+      u.vy += dy * f * 0.12;
+    }
+    for (const v of links(u)) {
+      const fx = Math.max(-6, Math.min(6, (v.x - u.x) * 0.004 * alpha));
+      const fy = Math.max(-6, Math.min(6, (v.y - u.y) * 0.004 * alpha));
+      u.vx += fx; u.vy += fy;
+      v.vx -= fx; v.vy -= fy;
+    }
+  }
+  for (const u of U) {
+    u.vx *= 0.75; u.vy *= 0.75;
+    if (u.pin || u === drag?.n || Math.hypot(u.vx, u.vy) < 0.04) { u.vx = 0; u.vy = 0; continue; }
+    u.x += u.vx; u.y += u.vy;
+  }
+}
+
+function fit() {
+  const P = lay === 'constellation' ? U.map(u => [u.x, u.y]) : U.map(target);
+  if (lay === 'tiers') P.push([-510, -340], [510, -340]);
+  const X = P.map(p => p[0]), Y = P.map(p => p[1]);
+  const a = Math.min(...X), b = Math.max(...X), c = Math.min(...Y), d = Math.max(...Y);
+  fly = { x: (a + b) / 2, y: (c + d) / 2 - 15, z: Math.min(1.18, W / (b - a + 220), (H - 120) / (d - c + 120)) };
+}
+
+const lit = u => (!sub || u.c === sub) && u.t.toLowerCase().includes(find) && (!spot || st(u) === 'gap');
+
+function frame(t) {
+  requestAnimationFrame(frame);
+  if (mode !== 'graph') return;
+  sim();
+  if (fly) {
+    for (const k in fly) cam[k] += (fly[k] - cam[k]) * 0.14;
+    if (Math.abs(fly.x - cam.x) < 0.4 && Math.abs(fly.y - cam.y) < 0.4 && Math.abs(fly.z - cam.z) < 0.004) {
+      cam.x = fly.x; cam.y = fly.y; cam.z = fly.z; fly = null;
+    }
+  }
+  const css = getComputedStyle(document.documentElement);
+  const ink = css.getPropertyValue('--ink').trim();
+  const bg = css.getPropertyValue('--bg').trim();
+  const ac = css.getPropertyValue('--ac').trim();
+  const ac2 = css.getPropertyValue('--ac2').trim();
+  const reduced = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  g.clearRect(0, 0, W, H);
+  g.save();
+  g.translate(W / 2, H / 2);
+  g.scale(cam.z, cam.z);
+  g.translate(-cam.x, -cam.y);
+
+  const circle = (x, y, r) => { g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); };
+
+  // Subtle celestial starfield & drafting dots
+  g.fillStyle = ink;
+  for (const s of stars) {
+    g.globalAlpha = s.a;
+    circle(s.x, s.y, s.r);
+    g.fill();
+  }
+
+  // Orbital dashed rings & radial astronomical ticks
+  if (lay === 'orbital') {
+    g.strokeStyle = ink;
+    g.setLineDash([4, 7]);
+    HUBS.forEach((c, k) => {
+      const R = 105 + k * 72;
+      g.globalAlpha = sub && sub !== c ? 0.05 : 0.16;
+      g.lineWidth = 1;
+      circle(0, 0, R);
+      g.stroke();
+      g.globalAlpha = 0.55;
+      g.fillStyle = col(c);
+      g.font = '600 10px IBM Plex Mono,monospace';
+      g.textAlign = 'center';
+      g.fillText('AL-' + c, 0, -R - 6);
+    });
+    g.setLineDash([]);
+  }
+
+  // Ego-web concentric focus rings
+  if (lay === 'ego') {
+    g.strokeStyle = ac;
+    g.setLineDash([3, 6]);
+    [165, 340].forEach((R, idx) => {
+      g.globalAlpha = idx === 0 ? 0.35 : 0.14;
+      g.lineWidth = 1.2;
+      circle(0, 0, R);
+      g.stroke();
+    });
+    g.setLineDash([]);
+  }
+
+  // Tier column headers
+  if (lay === 'tiers') {
+    g.globalAlpha = 1;
+    g.textAlign = 'center';
+    g.font = 'italic 40px "Instrument Serif",serif';
+    [['Gap', '#f07178'], ['Mid-Sem', ac], ['Exam-Ready', '#5fc992']].forEach(([name, ccol], i) => {
+      g.fillStyle = ccol;
+      g.fillText(name, (i - 1) * 420, -320);
+    });
+  }
+
+  // Subject Constellation Nebulae & Live Mastery Medallions
+  if (lay === 'constellation') {
+    for (const c of HUBS) {
+      const m = U.filter(u => u.c === c);
+      const x = m.reduce((s, u) => s + u.x, 0) / m.length;
+      const y = m.reduce((s, u) => s + u.y, 0) / m.length;
+      const grad = g.createRadialGradient(x, y, 6, x, y, 165);
+      grad.addColorStop(0, col(c));
+      grad.addColorStop(1, 'transparent');
+      g.globalAlpha = sub && sub !== c ? 0.02 : 0.14;
+      g.fillStyle = grad;
+      circle(x, y, 165);
+      g.fill();
+
+      const done = m.filter(u => st(u) === 'done').length / m.length;
+      g.globalAlpha = sub && sub !== c ? 0.2 : 0.9;
+      g.fillStyle = bg;
+      circle(x, y, 22);
+      g.fill();
+      g.strokeStyle = col(c);
+      g.lineWidth = 1.2;
+      circle(x, y, 22);
+      g.stroke();
+      if (done > 0) {
+        g.lineWidth = 4;
+        g.beginPath();
+        g.arc(x, y, 22, -Math.PI / 2, -Math.PI / 2 + done * Math.PI * 2);
+        g.stroke();
+      }
+      g.fillStyle = ink;
+      g.textAlign = 'center';
+      g.font = '600 10.5px IBM Plex Mono,monospace';
+      g.fillText('AL-' + c, x, y + 4);
+    }
+  }
+
+  // Curved Bezier Edges + Glowing Cross-Subject Wikilink Comets
+  const focus = hov || sel;
+  const focusSet = focus ? new Set([focus, ...near(focus)]) : null;
+
+  for (const u of U) {
+    for (const v of links(u)) {
+      const mx = (u.x + v.x) / 2 - (v.y - u.y) * 0.16;
+      const my = (u.y + v.y) / 2 + (v.x - u.x) * 0.16;
+      const hi = focus && (u === focus || v === focus);
+      const active = lit(u) && lit(v) && (!focusSet || hi);
+      g.globalAlpha = hi ? 0.85 : active ? 0.34 : 0.06;
+      g.strokeStyle = hi ? ac : (u.c !== v.c ? ac2 : ink);
+      g.lineWidth = hi ? 2 : 1.1;
+      g.beginPath();
+      g.moveTo(u.x, u.y);
+      g.quadraticCurveTo(mx, my, v.x, v.y);
+      g.stroke();
+
+      if ((u.c !== v.c || hi) && !reduced && active) {
+        const p = ((t / (hi ? 1400 : 2400)) + u.i * 0.17) % 1;
+        const q = 1 - p;
+        const px = q * q * u.x + 2 * q * p * mx + p * p * v.x;
+        const py = q * q * u.y + 2 * q * p * my + p * p * v.y;
+        g.globalAlpha = 1;
+        g.fillStyle = hi ? ac : ac2;
+        g.shadowColor = hi ? ac : ac2;
+        g.shadowBlur = 10;
+        circle(px, py, hi ? 3.2 : 2.3);
+        g.fill();
+        g.shadowBlur = 0;
+      }
+    }
+  }
+
+  // Nodes
+  for (const u of U) {
+    const dim = !lit(u) || (focusSet && !focusSet.has(u));
+    g.globalAlpha = dim ? 0.14 : 1;
+    const rad = (u === hov ? 12.5 : u === sel ? 11.5 : 9) / Math.min(1, Math.sqrt(cam.z));
+    g.fillStyle = col(u.c);
+    g.shadowColor = col(u.c);
+    g.shadowBlur = dim ? 0 : 16;
+    circle(u.x, u.y, rad);
+    g.fill();
+    g.shadowBlur = 0;
+
+    if (st(u) !== 'done') {
+      g.fillStyle = bg;
+      circle(u.x, u.y, st(u) === 'gap' ? rad * 0.54 : rad * 0.28);
+      g.fill();
+    }
+    if (u === sel || u.pin) {
+      g.strokeStyle = ac;
+      g.lineWidth = 2;
+      circle(u.x, u.y, rad + 4);
+      g.stroke();
+    }
+    if (labels && (cam.z > 0.48 || u === hov || u === sel || (focusSet && focusSet.has(u)))) {
+      const txt = u.t.length > 23 ? u.t.slice(0, 21) + '…' : u.t;
+      g.fillStyle = ink;
+      g.textAlign = 'center';
+      g.font = `500 ${11.5 / Math.min(1, cam.z)}px Inter,sans-serif`;
+      g.lineWidth = 3.5 / cam.z;
+      g.strokeStyle = bg;
+      const ly = u.y + (rad + 14) / Math.min(1, cam.z);
+      g.strokeText(txt, u.x, ly);
+      g.fillText(txt, u.x, ly);
+    }
+  }
+
+  // Sonar Click Ripples
+  pings = pings.filter(p => t - p.t < 700);
+  for (const p of pings) {
+    const k = Math.max(0, (t - p.t) / 700);
+    g.globalAlpha = 1 - k;
+    g.strokeStyle = ac;
+    g.lineWidth = 2;
+    circle(p.n.x, p.n.y, 10 + k * 54);
+    g.stroke();
+  }
+  g.restore();
+  g.globalAlpha = 1;
+}
+
+function inspect() {
+  const el = $('#ins');
+  el.hidden = !sel;
+  if (!sel) return;
+  const nbrs = near(sel);
+  el.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <span class="badge hi">AL-${sel.c} · U${sel.u}</span>
+      <button data-a="x" style="min-height:26px;padding:2px 8px;font-size:12px">Close</button>
+    </div>
+    <h3>${esc(sel.t)}</h3>
+    <p style="font-size:12.5px;color:var(--mu);margin:4px 0 10px">${esc(sel.q)}</p>
+    <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px">
+      ${nbrs.map(u => `<button data-fly="${u.i}" style="min-height:26px;padding:2px 8px;font-size:11.5px">${esc(u.t)}</button>`).join('') || '<span class="n" style="font-size:11px;color:var(--mu)">No linked neighbors</span>'}
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <button data-a="o" style="background:var(--ac);color:#14110f;font-weight:600;border-color:transparent">Open Note</button>
+      <button data-a="r">Reel</button>
+      <button data-a="l">${st(sel) === 'done' ? 'Reopen' : 'Lock ✓'}</button>
+      <button data-a="p">${sel.pin ? 'Unpin' : 'Pin'}</button>
+    </div>
+  `;
+}
+
+function selectNode(u, go) {
+  sel = u;
+  pings.push({ n: u, t: performance.now() });
+  if (lay === 'ego') fit();
+  else if (go) fly = { x: u.x, y: u.y, z: 1.38 };
+  inspect();
+}
+
+$('#ins').onclick = e => {
+  const { a, fly: f } = e.target.dataset;
+  if (f !== undefined) return selectNode(U[+f], true);
+  if (a === 'x') { sel = null; inspect(); }
+  if (a === 'o') openUnit(sel);
+  if (a === 'r') { gapsOnly = false; idx = sel.i; flip(false); setMode('reel'); }
+  if (a === 'l') { mark(sel, st(sel) === 'done' ? 'gap' : 'done'); }
+  if (a === 'p') { sel.pin = !sel.pin; heat(.25); inspect(); }
+};
+
+function renderTools() {
+  const layouts = [['constellation','Constellation'],['orbital','Orbital'],['tiers','Priority Tiers'],['ego','Focus Ego']];
+  $('#tools').innerHTML = `
+    <div class="g-bar">${layouts.map(([k, l]) => `<button data-l="${k}" class="${k === lay ? 'on' : ''}">${l}</button>`).join('')}</div>
+    <div class="g-bar">
+      <button data-k="fit">Fit View</button>
+      <button data-k="lab" class="${labels ? 'on' : ''}">Labels</button>
+      <button data-k="spot" class="${spot ? 'on' : ''}">Spotlight Gaps</button>
+    </div>
+    <div class="g-bar">
+      <button data-c="" class="${!sub ? 'on' : ''}">All</button>
+      ${HUBS.map(c => `<button data-c="${c}" class="${sub === c ? 'on' : ''}">AL-${c}</button>`).join('')}
+      <input id="gFind" placeholder="Find node..." value="${esc(find)}">
+    </div>
+  `;
+  $('#gFind').oninput = e => { find = e.target.value.toLowerCase(); };
+}
+$('#tools').onclick = e => {
+  const d = e.target.dataset;
+  if (d.l) { lay = d.l; heat(.55); fit(); renderTools(); }
+  if (d.k === 'fit') fit();
+  if (d.k === 'lab') { labels ^= 1; renderTools(); }
+  if (d.k === 'spot') { spot ^= 1; renderTools(); }
+  if (d.c !== undefined) { sub = sub === d.c ? '' : d.c; renderTools(); }
+};
+
+const atPt = e => {
+  const r = cv.getBoundingClientRect(), px = e.clientX - r.x - W / 2, py = e.clientY - r.y - H / 2;
+  return { px, py, x: px / cam.z + cam.x, y: py / cam.z + cam.y };
+};
+const hitNode = p => U.find(u => Math.hypot(u.x - p.x, u.y - p.y) < 16 / Math.min(1, cam.z));
+cv.onpointerdown = e => { cv.setPointerCapture(e.pointerId); const p = atPt(e); drag = { n: hitNode(p), x: e.clientX, y: e.clientY, m: 0 }; fly = null; };
+cv.onpointermove = e => {
+  const p = atPt(e);
+  if (drag) {
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    drag.x = e.clientX; drag.y = e.clientY; drag.m += Math.abs(dx) + Math.abs(dy);
+    if (drag.n && lay === 'constellation') { drag.n.x = p.x; drag.n.y = p.y; heat(.22); }
+    else { cam.x -= dx / cam.z; cam.y -= dy / cam.z; }
+  }
+  hov = hitNode(p);
+  const tip = $('#tip');
+  tip.hidden = !hov;
+  if (hov) {
+    tip.textContent = `AL-${hov.c} U${hov.u}: ${hov.t} · ${st(hov)}`;
+    tip.style.left = Math.min(window.innerWidth - 240, e.clientX + 14) + 'px';
+    tip.style.top = (e.clientY + 14) + 'px';
+  }
+};
+cv.onpointerup = () => { if (drag?.n && drag.m < 5) selectNode(drag.n, false); else if (drag && !drag.n && drag.m < 5) { sel = null; inspect(); } drag = null; };
+cv.onpointercancel = () => { drag = null; };
+cv.onpointerleave = () => { $('#tip').hidden = true; hov = null; };
+cv.ondblclick = e => { const n = hitNode(atPt(e)); if (n) openUnit(n); else fit(); };
+cv.addEventListener('wheel', e => {
+  e.preventDefault(); fly = null;
+  const p = atPt(e);
+  cam.z = Math.min(2.8, Math.max(0.3, cam.z * Math.exp(-e.deltaY * 0.0014)));
+  cam.x = p.x - p.px / cam.z;
+  cam.y = p.y - p.py / cam.z;
+}, { passive: false });
+
+// MODE 4: CREATIVE TEST LAB (MCQ + MATCH PAIRS + STEP-ORDER)
+function initMatchBoard(subCode) {
+  matchSub = subCode; matchLeft = null; matchedPairs = new Set();
+  const pairs = MATCH_BOARDS[subCode];
+  matchShuffledR = pairs.map((p, i) => ({ i, txt: p[1] })).sort((a, b) => ((a.i * 7 + 3) % 5) - ((b.i * 7 + 3) % 5));
+}
+function initOrderChallenge(i) {
+  orderIdx = i; orderChecked = false;
+  const ch = ORDER_CHALLENGES[i];
+  orderList = ch.steps.map((txt, idx) => ({ idx, txt })).sort((a, b) => ((a.idx * 3 + 2) % 5) - ((b.idx * 3 + 2) % 5));
+}
+initMatchBoard('303');
+initOrderChallenge(2);
+
+function renderQuiz() {
+  const el = $('#quiz');
+  const pool = quizSub === 'ALL' ? MCQ_DATA : MCQ_DATA.filter(x => x.c === quizSub);
+  const item = pool[mcqIdx % pool.length];
+
+  let bodyHtml = '';
+  if (quizTab === 'mcq') {
+    bodyHtml = `
+      <div class="sub-pills">
+        <button data-qs="ALL" class="${quizSub === 'ALL' ? 'on' : ''}">All 5 Subjects</button>
+        ${HUBS.map(c => `<button data-qs="${c}" class="${quizSub === c ? 'on' : ''}">AL-${c}</button>`).join('')}
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+          <span class="badge hi">AL-${item.c} · ${SUB[item.c].name}</span>
+          <span class="n" style="font-size:12px;color:var(--mu)">Question ${(mcqIdx % pool.length) + 1}/${pool.length} &nbsp;|&nbsp; Score: <b>${mcqScore}</b> &nbsp;|&nbsp; Streak: <b>${mcqStreak}🔥</b></span>
+        </div>
+        <h2 style="font-size:1.75rem;margin:6px 0 14px">${esc(item.q)}</h2>
+        <div class="quiz-grid">
+          ${item.opts.map((o, i) => `<button class="opt-btn" data-opt="${i}"><span class="n" style="color:var(--ac)">${String.fromCharCode(65 + i)}.</span><span>${esc(o)}</span></button>`).join('')}
+        </div>
+        <div id="mcqExp" hidden class="hint-box" style="margin-top:14px"></div>
+        <div style="margin-top:14px;display:flex;justify-content:flex-end">
+          <button id="mcqNext">Next Question →</button>
+        </div>
+      </div>`;
+  } else if (quizTab === 'match') {
+    const pairs = MATCH_BOARDS[matchSub];
+    bodyHtml = `
+      <div class="sub-pills">
+        ${HUBS.map(c => `<button data-ms="${c}" class="${matchSub === c ? 'on' : ''}">AL-${c} · ${SUB[c].name.split(' ')[0]}</button>`).join('')}
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+          <div><h2 style="margin:0">Match Concept ↔ Definition (AL-${matchSub})</h2><p style="margin:2px 0 0;font-size:13px;color:var(--mu)">Tap a left card, then tap its matching partner on the right.</p></div>
+          <span class="badge ok">${matchedPairs.size} / ${pairs.length} Matched</span>
+        </div>
+        <div class="match-cols">
+          <div>${pairs.map((p, i) => `<button class="match-item ${matchLeft === i ? 'sel' : ''} ${matchedPairs.has(i) ? 'matched' : ''}" data-ml="${i}">${esc(p[0])}</button>`).join('')}</div>
+          <div>${matchShuffledR.map(r => `<button class="match-item ${matchedPairs.has(r.i) ? 'matched' : ''}" data-mr="${r.i}">${esc(r.txt)}</button>`).join('')}</div>
+        </div>
+        <div style="margin-top:10px"><button id="mReset">Reset Board</button></div>
+      </div>`;
+  } else {
+    const ch = ORDER_CHALLENGES[orderIdx];
+    bodyHtml = `
+      <div class="sub-pills">
+        ${ORDER_CHALLENGES.map((x, i) => `<button data-oi="${i}" class="${orderIdx === i ? 'on' : ''}">AL-${x.c}</button>`).join('')}
+      </div>
+      <div class="card">
+        <span class="badge hi">AL-${ch.c} · Step-Order Challenge</span>
+        <h2 style="margin:6px 0 12px">${esc(ch.title)}</h2>
+        <p style="font-size:13px;color:var(--mu);margin-top:0">Arrange the 5 steps from first to last using ↑ / ↓, then check your sequence.</p>
+        <div>
+          ${orderList.map((stObj, pos) => {
+            const cls = orderChecked ? (stObj.idx === pos ? 'ok-pos' : 'bad-pos') : '';
+            return `<div class="order-row ${cls}">
+              <span class="n" style="color:var(--ac);font-weight:600">0${pos + 1}</span>
+              <span style="flex:1;font-size:14px">${esc(stObj.txt)}</span>
+              <button data-mv="${pos},-1" style="min-height:28px;padding:2px 8px" ${pos === 0 ? 'disabled' : ''}>↑</button>
+              <button data-mv="${pos},1" style="min-height:28px;padding:2px 8px" ${pos === orderList.length - 1 ? 'disabled' : ''}>↓</button>
+            </div>`;
+          }).join('')}
+        </div>
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <button id="oCheck" style="background:var(--ac);color:#14110f;font-weight:600;border-color:transparent">Check Order</button>
+          <button id="oShuffle">Shuffle Again</button>
+        </div>
+      </div>`;
+  }
+
+  el.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
+      <div>
+        <h1 style="margin:0">Creative Test Lab</h1>
+        <p style="margin:4px 0 0;color:var(--mu);font-size:13.5px">Interactive exam-trap drills across AL-301 to AL-305 — MCQs, concept matching & algorithm ordering.</p>
+      </div>
+      <div class="g-bar">
+        <button data-qt="mcq" class="${quizTab === 'mcq' ? 'on' : ''}">Rapid-Fire MCQ</button>
+        <button data-qt="match" class="${quizTab === 'match' ? 'on' : ''}">Match Pairs</button>
+        <button data-qt="order" class="${quizTab === 'order' ? 'on' : ''}">Step-Order</button>
+      </div>
+    </div>
+    ${bodyHtml}
+  `;
+
+  el.querySelectorAll('[data-qt]').forEach(b => b.onclick = () => { quizTab = b.dataset.qt; renderQuiz(); });
+  el.querySelectorAll('[data-qs]').forEach(b => b.onclick = () => { quizSub = b.dataset.qs; mcqIdx = 0; mcqAnswered = false; renderQuiz(); });
+  el.querySelectorAll('[data-opt]').forEach(b => b.onclick = () => {
+    if (mcqAnswered) return;
+    mcqAnswered = true;
+    const pick = +b.dataset.opt;
+    el.querySelectorAll('[data-opt]').forEach(ob => {
+      const oi = +ob.dataset.opt;
+      if (oi === item.ans) ob.classList.add('correct');
+      else if (oi === pick) ob.classList.add('wrong');
+    });
+    if (pick === item.ans) { mcqScore++; mcqStreak++; } else { mcqStreak = 0; }
+    const exp = $('#mcqExp');
+    exp.hidden = false;
+    exp.innerHTML = `<b>${pick === item.ans ? 'Spot on!' : 'Exam Trap Caught:'}</b> ${esc(item.exp)}`;
+  });
+  if ($('#mcqNext')) $('#mcqNext').onclick = () => { mcqIdx++; mcqAnswered = false; renderQuiz(); };
+
+  el.querySelectorAll('[data-ms]').forEach(b => b.onclick = () => { initMatchBoard(b.dataset.ms); renderQuiz(); });
+  el.querySelectorAll('[data-ml]').forEach(b => b.onclick = () => {
+    const i = +b.dataset.ml; if (matchedPairs.has(i)) return;
+    matchLeft = i; renderQuiz();
+  });
+  el.querySelectorAll('[data-mr]').forEach(b => b.onclick = () => {
+    const i = +b.dataset.mr; if (matchLeft === null || matchedPairs.has(i)) return;
+    if (matchLeft === i) { matchedPairs.add(i); matchLeft = null; renderQuiz(); }
+    else { b.classList.add('wrong'); setTimeout(() => b.classList.remove('wrong'), 420); }
+  });
+  if ($('#mReset')) $('#mReset').onclick = () => { initMatchBoard(matchSub); renderQuiz(); };
+
+  el.querySelectorAll('[data-oi]').forEach(b => b.onclick = () => { initOrderChallenge(+b.dataset.oi); renderQuiz(); });
+  el.querySelectorAll('[data-mv]').forEach(b => b.onclick = () => {
+    const [pos, dir] = b.dataset.mv.split(',').map(Number);
+    const np = pos + dir;
+    if (np < 0 || np >= orderList.length) return;
+    [orderList[pos], orderList[np]] = [orderList[np], orderList[pos]];
+    orderChecked = false;
+    renderQuiz();
+  });
+  if ($('#oCheck')) $('#oCheck').onclick = () => { orderChecked = true; renderQuiz(); };
+  if ($('#oShuffle')) $('#oShuffle').onclick = () => { initOrderChallenge(orderIdx); renderQuiz(); };
+}
+
+// MODE 5: PAST 5 YEARS PYQs + 3 ASSUMPTION PAPERS PER SUBJECT
+function fmtTimer(sec) {
+  const h = String(Math.floor(sec / 3600)).padStart(2, '0');
+  const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+  const s = String(sec % 60).padStart(2, '0');
+  return `${h}:${m}:${s}`;
+}
+
+function renderPapers() {
+  const el = $('#papers');
+  let secHtml = '';
+
+  if (paperSec === 'pyq') {
+    const subPyqs = PYQ_DATA.filter(p => p.c === paperSub);
+    const years = ['ALL', ...new Set(subPyqs.map(p => p.yr))];
+    const units = ['ALL', ...new Set(subPyqs.map(p => String(p.u)))].sort();
+    const list = subPyqs.filter(p => (pyqYr === 'ALL' || p.yr === pyqYr) && (pyqUnit === 'ALL' || String(p.u) === pyqUnit));
+    const practicedCount = subPyqs.filter(p => store.pyq[p.id]).length;
+
+    secHtml = `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin:12px 0">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="n" style="font-size:11.5px;color:var(--mu)">Session:</span>
+          ${years.map(y => `<button data-yr="${y}" class="${pyqYr === y ? 'on' : ''}" style="min-height:28px;font-size:12px;padding:2px 10px;border-radius:99px">${y}</button>`).join('')}
+          <span class="n" style="font-size:11.5px;color:var(--mu);margin-left:8px">Unit:</span>
+          ${units.map(u => `<button data-pu="${u}" class="${pyqUnit === u ? 'on' : ''}" style="min-height:28px;font-size:12px;padding:2px 9px;border-radius:99px">${u === 'ALL' ? 'All' : 'U' + u}</button>`).join('')}
+        </div>
+        <span class="badge ok">${practicedCount}/${subPyqs.length} Practiced</span>
+      </div>
+      <p style="font-size:12px;color:var(--mu);margin:0 0 14px">Verified RGPV B.Tech AIML (and common CS/AL) end-sem questions from the last 5 years (AIML scheme exams began Nov 2022–Dec 2025; no fabricated session dates).</p>
+      ${list.map(p => {
+        const done = !!store.pyq[p.id];
+        const unitObj = U.find(x => x.c === p.c && x.u === p.u);
+        return `<div class="pyq-card ${done ? 'practiced' : ''}">
+          <div style="flex:1">
+            <div style="margin-bottom:6px">
+              <span class="badge hi">RGPV ${p.yr}</span>
+              <span class="badge">Unit ${p.u}</span>
+              <span class="badge">${p.m}</span>
+            </div>
+            <div style="font-size:14.5px;line-height:1.5">${esc(p.q)}</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;shrink:0">
+            <button data-ptog="${p.id}" class="${done ? 'on' : ''}" style="min-height:30px;font-size:12px;white-space:nowrap">${done ? 'Practiced ✓' : 'Mark Done'}</button>
+            ${unitObj ? `<button data-u="${unitObj.i}" style="min-height:28px;font-size:11.5px;white-space:nowrap">Open U${p.u}</button>` : ''}
+          </div>
+        </div>`;
+      }).join('') || '<p style="color:var(--mu)">No PYQs match this filter.</p>'}
+    `;
+  } else {
+    const papers = ASSUMPTION_PAPERS[paperSub];
+    const ap = papers[apIdx] || papers[0];
+    const keyPrefix = `${paperSub}-${apIdx}-`;
+    const chosenCount = ap.qs.filter(q => store.ap[keyPrefix + q.n]).length;
+
+    secHtml = `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin:14px 0">
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          ${papers.map((pp, i) => `<button data-api="${i}" class="${apIdx === i ? 'on' : ''}" style="border-radius:99px;font-size:12.5px">Assumption Paper ${i + 1}</button>`).join('')}
+        </div>
+        <div class="g-bar">
+          <span class="n" id="tmDisp" style="font-size:12.5px;padding:0 8px">⏱ ${fmtTimer(timerSec)}</span>
+          <button id="tmGo">${timerRun ? 'Pause' : 'Start 3h'}</button>
+          <button id="tmRst">Reset</button>
+        </div>
+      </div>
+
+      <div class="paper-sheet">
+        <div class="rgpv-head">
+          <div class="n" style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.75">Rajiv Gandhi Proudyogiki Vishwavidyalaya, Bhopal · B.Tech III Semester (AIML)</div>
+          <h2>AL-${paperSub}: ${SUB[paperSub].name}</h2>
+          <div class="n" style="font-size:12px;color:var(--ac);font-weight:600">${ap.name}</div>
+          <div class="rgpv-meta">
+            <span>Time: 3 Hours</span>
+            <span>Maximum Marks: 70</span>
+            <span>Attempt any FIVE questions (14 Marks each)</span>
+            <span>Selected: <b>${chosenCount}/5</b> (${Math.min(chosenCount, 5) * 14}/70 M)</span>
+          </div>
+        </div>
+
+        ${ap.qs.map(q => {
+          const qk = keyPrefix + q.n;
+          const isCh = !!store.ap[qk];
+          return `<div class="q-block ${isCh ? 'chosen' : ''}">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+              <div>
+                <b class="n" style="font-size:14px">Q.${q.n}</b>
+                <span class="badge" style="color:var(--ink);border-color:var(--ln)">${q.u}</span>
+                <span class="badge hi">${q.freq} Repeat</span>
+              </div>
+              <div style="display:flex;gap:6px">
+                <button data-apch="${qk}" class="${isCh ? 'on' : ''}" style="min-height:28px;font-size:11.5px;color:var(--ink)">${isCh ? 'Attempted ✓ (14M)' : 'Select Q.' + q.n}</button>
+                <button data-hint="h-${qk}" style="min-height:28px;font-size:11.5px;color:var(--ink)">Answer Key Hint</button>
+              </div>
+            </div>
+            <div style="font-size:14.5px;line-height:1.55">
+              <div><b>(a)</b> ${esc(q.a)}</div>
+              ${q.b ? `<div style="margin-top:6px"><b>(b)</b> ${esc(q.b)}</div>` : ''}
+            </div>
+            <div id="h-${qk}" class="hint-box" hidden><b>Examiner Marking Key:</b> ${esc(q.hint)}</div>
+          </div>`;
+        }).join('')}
+      </div>
+    `;
+  }
+
+  el.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
+      <div>
+        <h1 style="margin:0">RGPV Exam Papers</h1>
+        <p style="margin:4px 0 0;color:var(--mu);font-size:13.5px">Section 1: Verified Past 5 Years PYQs &nbsp;·&nbsp; Section 2: 3 Predicted 70-Mark Assumption Papers per Subject (15 Papers Total).</p>
+      </div>
+      <div class="g-bar">
+        <button data-psec="pyq" class="${paperSec === 'pyq' ? 'on' : ''}">1. Past 5-Year PYQs</button>
+        <button data-psec="assume" class="${paperSec === 'assume' ? 'on' : ''}">2. Assumption Papers (3/Subj)</button>
+      </div>
+    </div>
+    <div class="sub-pills">
+      ${HUBS.map(c => `<button data-psub="${c}" class="${paperSub === c ? 'on' : ''}">AL-${c} · ${SUB[c].name}</button>`).join('')}
+    </div>
+    ${secHtml}
+  `;
+
+  el.querySelectorAll('[data-psec]').forEach(b => b.onclick = () => { paperSec = b.dataset.psec; renderPapers(); });
+  el.querySelectorAll('[data-psub]').forEach(b => b.onclick = () => { paperSub = b.dataset.psub; pyqYr = 'ALL'; pyqUnit = 'ALL'; apIdx = 0; renderPapers(); });
+  el.querySelectorAll('[data-yr]').forEach(b => b.onclick = () => { pyqYr = b.dataset.yr; renderPapers(); });
+  el.querySelectorAll('[data-pu]').forEach(b => b.onclick = () => { pyqUnit = b.dataset.pu; renderPapers(); });
+  el.querySelectorAll('[data-ptog]').forEach(b => b.onclick = () => { store.pyq[b.dataset.ptog] = !store.pyq[b.dataset.ptog]; save(); renderPapers(); });
+  el.querySelectorAll('[data-api]').forEach(b => b.onclick = () => { apIdx = +b.dataset.api; renderPapers(); });
+  el.querySelectorAll('[data-apch]').forEach(b => b.onclick = () => { store.ap[b.dataset.apch] = !store.ap[b.dataset.apch]; save(); renderPapers(); });
+  el.querySelectorAll('[data-hint]').forEach(b => b.onclick = () => { const h = $('#' + b.dataset.hint); if (h) h.hidden = !h.hidden; });
+
+  if ($('#tmGo')) $('#tmGo').onclick = () => {
+    timerRun = !timerRun;
+    if (timerRun) {
+      if (timerInt) clearInterval(timerInt);
+      timerInt = setInterval(() => {
+        if (timerSec > 0) timerSec--;
+        const d = $('#tmDisp'); if (d) d.textContent = '⏱ ' + fmtTimer(timerSec);
+      }, 1000);
+    } else if (timerInt) { clearInterval(timerInt); timerInt = null; }
+    renderPapers();
+  };
+  if ($('#tmRst')) $('#tmRst').onclick = () => {
+    timerRun = false; if (timerInt) { clearInterval(timerInt); timerInt = null; }
+    timerSec = 10800; renderPapers();
+  };
+}
+
+// SHELL & GLOBAL EVENTS
+const sw = $('#sw');
+const swr = () => {
+  const q = $('#swq').value.toLowerCase();
+  $('#swr').innerHTML = U.filter(u => (u.t + ' al-' + u.c + ' ' + SUB[u.c].name).toLowerCase().includes(q))
+    .map(u => `<button class="u" data-u="${u.i}"><i class="d ${st(u)}"></i><span>AL-${u.c} U${u.u} · ${esc(u.t)}</span></button>`).join('')
+    || '<p style="font-size:13px;color:var(--mu)">No unit found.</p>';
+};
+const quick = () => { if (sw.open) return; sw.showModal(); $('#swq').value = ''; swr(); $('#swq').focus(); };
+$('#qs').onclick = quick;
+$('#swq').oninput = swr;
+$('#swq').onkeydown = e => { if (e.key === 'Enter') $('#swr button')?.click(); };
+
+document.addEventListener('click', e => {
+  const d = e.target.dataset;
+  if (d.u !== undefined && d.u !== '') { if (sw.open) sw.close(); openUnit(U[+d.u]); }
+  if (d.m) setMode(d.m);
+  if (d.f) { filter = d.f; renderTree(); }
+  if (d.s) mark(cur, d.s);
+});
+$('#q').oninput = renderTree;
+$('#gap').onclick = () => { const u = U.slice(cur.i + 1).concat(U).find(x => st(x) === 'gap'); if (u) openUnit(u); };
+
+addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); return quick(); }
+  if (mode !== 'reel' || sw.open || /INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName)) return;
+  if (e.code === 'Space') { e.preventDefault(); flip(!flipped); }
+  if (e.key === 'ArrowRight') stepReel(1);
+  if (e.key === 'ArrowLeft') stepReel(-1);
+});
+
+let spotRaf = 0;
+addEventListener('pointermove', e => {
+  if (spotRaf) return;
+  spotRaf = requestAnimationFrame(() => {
+    spotRaf = 0;
+    const c = e.target.closest?.('.card');
+    if (c) {
+      const r = c.getBoundingClientRect();
+      c.style.setProperty('--x', (e.clientX - r.x) + 'px');
+      c.style.setProperty('--y', (e.clientY - r.y) + 'px');
+    }
+  });
+});
+
+addEventListener('resize', () => { if (mode === 'graph') size(); });
+const setTheme = t => {
+  store.t = document.documentElement.dataset.t = t;
+  save();
+  document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.th === t));
+};
+$('#themes').onclick = e => { if (e.target.dataset.th) setTheme(e.target.dataset.th); };
+
+// INIT
+setTheme(store.t);
+for (let i = 0; i < 360; i++) sim();
+alpha = 0; // Start completely settled -> zero initial vibration
+renderTools();
+setMode('notes', true);
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
